@@ -124,3 +124,22 @@ Archivo: `sony-calibration-parsers.js`.
 Pruebas: `tests/sony-calibration-parsers.test.mjs`. Incluyen respuestas válidas de todas las operaciones, valores incorrectos, IDs equivocados, tramas truncadas/sobredimensionadas, vistas con offset, rechazo de sesión abierta y operaciones desconocidas.
 
 **Límite:** son pruebas de software con tramas simuladas. No verifican que un mando físico responda de esa forma ni autorizan habilitar comandos de escritura.
+
+
+## Analizador de recorrido de sticks (solo lectura)
+
+Archivo: `sony-range-analysis.js`.
+
+- Lee únicamente reportes de entrada con ID `0x01` y extrae LX, LY, RX y RY.
+- Convierte los cuatro bytes a coordenadas normalizadas.
+- Divide el recorrido en sectores angulares configurables (36 por defecto).
+- Completa sectores intermedios solo cuando dos muestras consecutivas forman un arco corto; usa una estimación conservadora del radio de la cuerda, no rellena huecos grandes.
+- Mide por separado la cobertura angular, el alcance de los cuatro extremos, los giros acumulados y el giro en sentido contrario para cada stick.
+- No declara completo un stick inmóvil, una prueba de cuatro puntos cardinales, un recorrido en un solo sentido o un recorrido que no alcance algún extremo.
+- Los umbrales son criterios de evaluación de software y todavía no se consideran umbrales de calibración validados en hardware.
+
+Pruebas simuladas: `tests/sony-range-analysis.test.mjs`. Incluyen reportes inválidos, stick inmóvil, cuatro puntos aislados, recorrido en un sentido, ambos sentidos, falta de un extremo, interpolación entre muestras y saturación radial.
+
+Este módulo no inicia sesiones de calibración, no escribe Feature Reports, no guarda valores y no modifica el hardware. La finalización que informa es únicamente el resultado del analizador; no envía ningún comando de fin al mando.
+
+**Pendiente:** ejecutar la suite en CI y comparar las mediciones con capturas USB reales de mandos de laboratorio antes de fijar criterios definitivos.
