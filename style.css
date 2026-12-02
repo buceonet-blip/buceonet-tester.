@@ -765,3 +765,18 @@ footer span {
   .sony-save-row { align-items:stretch; flex-direction:column; }
   .sony-save-row button { width:100%; }
 }
+
+/* Lectura USB Sony: panel de diagnóstico de solo lectura */
+.sony-read-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+.sony-axis-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:12px 0; }
+.sony-axis-grid div { padding:11px; border:1px solid var(--line); border-radius:9px; background:#080f15; }
+.sony-axis-grid small, .sony-axis-grid strong { display:block; }
+.sony-axis-grid small { color:var(--muted); font-size:9px; letter-spacing:1px; }
+.sony-axis-grid strong { color:var(--cyan); font-size:19px; margin-top:5px; font-variant-numeric:tabular-nums; }
+.sony-range-card { grid-column:1/-1; }
+.sony-read-grid .sony-step-card p { min-height:0; }
+.sony-read-grid .sony-progress { min-height:40px; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .sony-read-grid { grid-template-columns:1fr; }
+  .sony-range-card { grid-column:auto; }
+}
