@@ -12,6 +12,7 @@ on:
     branches: ["feature/calibracion-sony-webhid"]
     paths:
       - "sony-calibration-state.js"
+      - "script.js"
       - "tests/**"
       - ".github/workflows/calibration-safety-tests.yml"
 
