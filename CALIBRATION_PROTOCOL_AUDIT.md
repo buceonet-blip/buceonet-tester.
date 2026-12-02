@@ -117,3 +117,12 @@ Referencia técnica consultada: `martino-vigiani/sense-calibrator`, en particula
 - El módulo aún no está conectado a la interfaz ni al flujo de WebHID. No habilitar calibración ni guardado permanente.
 
 Próxima comprobación técnica: capturar reportes de entrada reales con el mando conectado en modo de lectura, confirmar el formato y comparar las medidas con Gamepad API antes de diseñar la secuencia de calibración. La conexión y captura real debe incorporarse solo con controles de sesión, bloqueo y consentimiento ya revisados.
+
+## Sexta revisión: observador USB de solo lectura (2 dic 2026)
+
+- Se creó `sony-usb-observer.js`, que escucha el evento `inputreport` del dispositivo ya abierto y solo entrega al analizador los reportes Sony válidos.
+- Filtra eventos de otros dispositivos y reportes que no sean `0x01`; permite detener la observación y retirar el listener.
+- No solicita permisos, no abre ni cierra el dispositivo, y no envía ningún comando HID.
+- Se añadieron cuatro pruebas con un dispositivo simulado: recepción válida, filtrado, rechazo de dispositivo cerrado y detención segura.
+- GitHub Actions ejecutó las 22 pruebas combinadas: 22 aprobadas, 0 fallidas (ejecución 46931061069).
+- El observador todavía no está conectado a la pantalla de Tester ni probado con un mando físico. No significa que la calibración real esté lista.
