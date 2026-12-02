@@ -161,3 +161,16 @@ Archivo: `sony-center-analysis.js`.
 Pruebas simuladas: `tests/sony-center-analysis.test.mjs`. Cubren centro normal, desplazamiento X/Y, ruido, datos insuficientes, evaluación independiente, outlier aislado, validación de rango, reinicio y límite de ventana.
 
 Este módulo no centra automáticamente el stick, no inicia una sesión de calibración, no envía Feature Reports, no guarda valores y no modifica el mando. La etiqueta `centered` describe únicamente la medición matemática dentro de los umbrales configurados.
+
+
+## Evidencia de lectura USB en mandos físicos (pruebas del taller)
+
+El usuario confirmó que la conexión y lectura USB de solo lectura funcionaron correctamente en estas unidades:
+
+| Mando probado | Revisión/placa identificada | Evidencia |
+|---|---|---|
+| DualShock 4 V1 | JDM-011 | Lectura USB confirmada en prueba física |
+| DualShock 4 V2 | JDM-040 | Lectura USB confirmada en prueba física |
+| DualSense estándar | Revisión no indicada | Lectura USB confirmada en prueba física |
+
+Esta evidencia confirma la comunicación USB de lectura en las unidades probadas. No confirma por sí sola que todos los offsets, escalas y reportes de entrada sean idénticos entre revisiones, ni valida las respuestas a Feature Reports de calibración. Tampoco autoriza iniciar/finalizar sesiones, guardar NVS ni enviar comandos de escritura. La calibración permanece bloqueada y requiere pruebas independientes por modelo.
