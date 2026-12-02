@@ -236,6 +236,18 @@
     }, location.origin);
   }
 
+  // Sincroniza también si el mando ya estaba conectado antes de cargar la GUI.
+  function syncCalibrationFrame() {
+    const pad = getAvailablePad();
+    notifyCalibrationFrame(Boolean(pad), pad);
+  }
+
+  const calibrationFrame = $("calibrationFrame");
+  if (calibrationFrame) {
+    calibrationFrame.addEventListener("load", syncCalibrationFrame);
+    syncCalibrationFrame();
+  }
+
   function setConnected(gamepad) {
     if (!gamepad) return;
 
