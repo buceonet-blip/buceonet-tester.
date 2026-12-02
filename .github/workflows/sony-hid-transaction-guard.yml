@@ -7,9 +7,11 @@ on:
       - "sony-hid-transaction-guard.js"
       - "sony-calibration-parsers.js"
       - "sony-range-analysis.js"
+      - "sony-center-analysis.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
       - "tests/sony-calibration-parsers.test.mjs"
       - "tests/sony-range-analysis.test.mjs"
+      - "tests/sony-center-analysis.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
   push:
     branches: ["feature/**"]
@@ -17,9 +19,11 @@ on:
       - "sony-hid-transaction-guard.js"
       - "sony-calibration-parsers.js"
       - "sony-range-analysis.js"
+      - "sony-center-analysis.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
       - "tests/sony-calibration-parsers.test.mjs"
       - "tests/sony-range-analysis.test.mjs"
+      - "tests/sony-center-analysis.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
 
 permissions:
@@ -36,4 +40,4 @@ jobs:
         with:
           node-version: 22
       - name: Ejecutar pruebas de seguridad y recorrido HID
-        run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs tests/sony-range-analysis.test.mjs
+        run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs tests/sony-range-analysis.test.mjs tests/sony-center-analysis.test.mjs
