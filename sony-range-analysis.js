@@ -29,9 +29,35 @@
     return Math.floor(((angle + Math.PI) / TAU) * count) % count;
   }
 
-  function createStickRange(options) {
+  function validateOptions(options) {
     const p = Object.assign({}, DEFAULTS, options || {});
-    p.bins = Math.max(12, Math.min(72, Math.floor(p.bins)));
+    if (!Number.isInteger(p.bins) || p.bins < 12 || p.bins > 72)
+      throw new RangeError("bins debe ser un entero entre 12 y 72");
+    for (const key of ["minExtent", "okRadius", "trackRadius"]) {
+      if (!Number.isFinite(p[key]) || p[key] < 0 || p[key] > 1)
+        throw new RangeError(key + " debe estar entre 0 y 1");
+    }
+    for (const key of ["minCoverage", "relativeThreshold", "directionFraction"]) {
+      if (!Number.isFinite(p[key]) || p[key] < 0 || p[key] > 1)
+        throw new RangeError(key + " debe estar entre 0 y 1");
+    }
+    for (const key of ["minTurns", "minReverseTurns"]) {
+      if (!Number.isFinite(p[key]) || p[key] < 0)
+        throw new RangeError(key + " debe ser un número no negativo");
+    }
+    if (!Number.isInteger(p.minSamples) || p.minSamples < 1)
+      throw new RangeError("minSamples debe ser un entero positivo");
+    if (!Number.isFinite(p.hysteresis) || p.hysteresis <= 0 || p.hysteresis >= Math.PI)
+      throw new RangeError("hysteresis debe estar entre 0 y pi");
+    for (const key of ["maxStep", "fillMaxStep"]) {
+      if (!Number.isFinite(p[key]) || p[key] <= 0 || p[key] > Math.PI)
+        throw new RangeError(key + " debe estar entre 0 y pi");
+    }
+    return p;
+  }
+
+  function createStickRange(options) {
+    const p = validateOptions(options);
     return {
       options: p,
       bins: new Array(p.bins).fill(0),
