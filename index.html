@@ -186,9 +186,57 @@
       <p class="disclaimer">Este tester muestra las señales que el navegador recibe del control. No reemplaza una revisión técnica del hardware y no puede confirmar por sí solo el estado de componentes internos.</p>
     </section>
 
-    <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
+
+    <section id="sonyCalibration" class="panel sony-calibration-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HERRAMIENTA AVANZADA · SOLO SONY</span>
+          <h2>Recalibración real de analógicos</h2>
+        </div>
+        <span class="small-tag">USB · PS4 / PS5</span>
+      </div>
+      <p class="sony-intro">Conectá un DualShock 4 o DualSense por cable USB de datos desde una computadora con Chrome o Edge.</p>
+      <div class="sony-actions">
+        <button id="sonyConnect" class="primary-button">Conectar mando Sony por USB</button>
+        <button id="sonyDisconnect" class="secondary-button" disabled>Desconectar</button>
+      </div>
+      <div id="sonyStatus" class="sony-status" role="status" aria-live="polite">Todavía no hay un mando Sony conectado por USB.</div>
+      <div id="sonyDeviceInfo" class="sony-device-info" hidden></div>
+      <div id="sonyCalibrationControls" hidden>
+        <div class="sony-warning">
+          <strong>Importante: procedimiento bajo tu responsabilidad.</strong>
+          <p>La calibración escribe datos internos del mando. No desconectes el cable ni cierres esta página durante el procedimiento. Primero se realizan cambios de prueba; el guardado permanente es una acción separada.</p>
+        </div>
+        <div class="sony-calibration-grid">
+          <article class="sony-step-card">
+            <h3>1. Centrar los analógicos</h3>
+            <p>El asistente te guiará por cuatro posiciones. Mové ambos sticks hasta cada esquina indicada y soltálos antes de tomar la muestra.</p>
+            <button id="sonyCenterStart" class="primary-button">Iniciar centrado</button>
+            <div id="sonyCenterProgress" class="sony-progress">Pendiente.</div>
+            <button id="sonyCenterSample" class="secondary-button" disabled>Tomar muestra de esta posición</button>
+            <button id="sonyCenterFinish" class="secondary-button" disabled>Finalizar centrado</button>
+          </article>
+          <article class="sony-step-card">
+            <h3>2. Ajustar el recorrido</h3>
+            <p>Gir á ambos sticks lentamente por todo el borde, al menos dos vueltas en cada sentido. El mando registra el recorrido durante la prueba.</p>
+            <button id="sonyRangeStart" class="primary-button">Iniciar recorrido</button>
+            <div id="sonyRangeProgress" class="sony-progress">Pendiente.</div>
+            <button id="sonyRangeFinish" class="secondary-button" disabled>Finalizar recorrido</button>
+          </article>
+        </div>
+        <div class="sony-save-row">
+          <div>
+            <strong>3. Guardado permanente</strong>
+            <p>Usá esta opción solamente después de comprobar el resultado. No se guarda automáticamente.</p>
+          </div>
+          <button id="sonySave" class="primary-button" disabled>Guardar cambios permanentemente</button>
+        </div>
+      </div>
+      <p class="sony-footnote">Esta función requiere computadora y navegador compatible con WebHID. No funciona desde Chrome en Android. Xbox y Nintendo conservan únicamente las pruebas visuales.</p>
+    </section>
+\n    <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js"></script>\n  <script src="sony-calibration.js"></script>
 </body>
 </html>
