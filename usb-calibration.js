@@ -1,0 +1,28 @@
+(() => {
+  "use strict";
+  const supported = new Map([[0x05c4,"Sony DualShock 4 V1"],[0x09cc,"Sony DualShock 4 V2"],[0x0ce6,"Sony DualSense"]]);
+  const panel=document.getElementById("usbCalibration"); if(!panel)return;
+  const connectButton=document.getElementById("usbConnectButton"), disconnectButton=document.getElementById("usbDisconnectButton");
+  const title=document.getElementById("usbDeviceTitle"), detail=document.getElementById("usbDeviceDetail"), state=document.getElementById("usbDeviceState");
+  let device=null;
+  function showState(message,kind=""){state.textContent=message;state.className=kind;}
+  function describe(d){title.textContent=supported.get(d.productId)||"Modelo Sony no habilitado";detail.textContent="USB Sony · VID "+d.vendorId.toString(16).padStart(4,"0").toUpperCase()+" · PID "+d.productId.toString(16).padStart(4,"0").toUpperCase();}
+  async function disconnect(){if(device){try{if(device.opened)await device.close();}catch(_){}}device=null;connectButton.disabled=!("hid"in navigator);disconnectButton.hidden=true;title.textContent="Ningún mando seleccionado";detail.textContent="Conectá un DualShock 4 o DualSense por USB de datos.";showState("Esperando conexión");}
+  connectButton.addEventListener("click",async()=>{
+    if(!window.isSecureContext||!navigator.hid){showState("WebHID no está disponible. Abrí el Tester desde Chrome o Edge actualizado en una computadora y mediante HTTPS.","usb-status-error");return;}
+    connectButton.disabled=true;showState("Esperando que selecciones el mando…");
+    try{
+      const devices=await navigator.hid.requestDevice({filters:[{vendorId:0x054c,productId:0x05c4},{vendorId:0x054c,productId:0x09cc},{vendorId:0x054c,productId:0x0ce6}]});
+      if(!devices.length){showState("No se seleccionó ningún mando.");connectButton.disabled=false;return;}
+      const selected=devices[0];
+      if(!supported.has(selected.productId)||selected.vendorId!==0x054c){showState("El dispositivo seleccionado no es un modelo compatible.","usb-status-error");connectButton.disabled=false;return;}
+      if(device&&device!==selected&&device.opened)await device.close();
+      device=selected;await device.open();describe(device);
+      showState("Conexión USB establecida. Identificación correcta; todavía no se modificó ningún dato del mando.","usb-status-ok");
+      disconnectButton.hidden=false;
+    }catch(error){showState(error&&error.name==="NotAllowedError"?"Conexión cancelada. No se realizó ningún cambio.":"No se pudo abrir el mando: "+(error.message||"error de conexión"),"usb-status-error");connectButton.disabled=false;}
+  });
+  disconnectButton.addEventListener("click",disconnect);
+  if("hid"in navigator){navigator.hid.addEventListener("disconnect",event=>{if(device&&event.device===device){device=null;connectButton.disabled=false;disconnectButton.hidden=true;title.textContent="Mando desconectado";detail.textContent="Conectá nuevamente el mando por USB.";showState("Se perdió la conexión.");}});}
+  else{connectButton.disabled=true;showState("WebHID no está disponible en este navegador.","usb-status-error");}
+})();
