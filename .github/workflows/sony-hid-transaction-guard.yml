@@ -1,6 +1,7 @@
 name: Sony HID transaction guard tests
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
