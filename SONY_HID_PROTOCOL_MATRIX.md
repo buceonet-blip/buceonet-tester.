@@ -109,3 +109,18 @@ La longitud real debe derivarse del descriptor WebHID de la unidad conectada; no
 - Probar físicamente en un mando de laboratorio de cada revisión objetivo, con firmware y placa registrados, antes de ofrecer calibración en el taller.
 - No implementar guardado NVS hasta que exista un procedimiento de recuperación independiente y probado.
 
+
+
+## Parsers simulados implementados en Buceonet Tester
+
+Archivo: `sony-calibration-parsers.js`.
+
+- `parseDs4CalibrationReply()`: valida report ID 0x91/0x92, longitud exacta de cuatro bytes y palabra de estado esperada para la operación seleccionada.
+- `parseDs4CalibrationPair()`: exige que las dos respuestas DS4 coincidan con la operación; una sola respuesta correcta no basta.
+- `parseDs5CalibrationReply()`: valida report ID 0x83, longitud mínima de cuatro bytes y palabra completa big-endian; identifica explícitamente el rechazo 0x83000000 al iniciar centrado.
+- Los parsers respetan byteOffset al recibir vistas binarias.
+- No importan ni llaman a WebHID, no envían Feature Reports, no abren dispositivos y no modifican calibración ni NVS.
+
+Pruebas: `tests/sony-calibration-parsers.test.mjs`. Incluyen respuestas válidas de todas las operaciones, valores incorrectos, IDs equivocados, tramas truncadas/sobredimensionadas, vistas con offset, rechazo de sesión abierta y operaciones desconocidas.
+
+**Límite:** son pruebas de software con tramas simuladas. No verifican que un mando físico responda de esa forma ni autorizan habilitar comandos de escritura.
