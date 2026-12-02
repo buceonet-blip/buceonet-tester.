@@ -6,7 +6,7 @@
     centerBegin: Object.freeze({ r91: 0x91010101, r92: 0x920101ff }),
     centerSample: Object.freeze({ r91: 0x91010101, r92: 0x920101ff }),
     centerEnd: Object.freeze({ r91: 0x91010102, r92: 0x92010101 }),
-    rangeBegin: Object.freeze({ r91: 0x91010201, r92: 0x910102ff }),
+    rangeBegin: Object.freeze({ r91: 0x91010201, r92: 0x920102ff }),
     rangeEnd: Object.freeze({ r91: 0x91010202, r92: 0x92010201 })
   });
 
