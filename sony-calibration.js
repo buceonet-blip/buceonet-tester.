@@ -298,7 +298,25 @@
     } finally { setBusy(false); }
   }
 
-  $("sonyConnect").addEventListener("click", connect);
+
+  if ("hid" in navigator) {
+    navigator.hid.addEventListener("disconnect", event => {
+      if (event.device === state.device) {
+        state.device = null;
+        state.kind = null;
+        state.model = null;
+        state.centerActive = false;
+        state.rangeActive = false;
+        state.changesPending = false;
+        $("sonyCalibrationControls").hidden = true;
+        $("sonyDeviceInfo").hidden = true;
+        $("sonyConnect").disabled = false;
+        status("El mando se desconectó del USB. No se pudo completar el procedimiento interrumpido.", "error");
+        refreshButtons();
+      }
+    });
+  }
+\n  $("sonyConnect").addEventListener("click", connect);
   $("sonyDisconnect").addEventListener("click", disconnect);
   $("sonyCenterStart").addEventListener("click", startCenter);
   $("sonyCenterSample").addEventListener("click", takeCenterSample);
