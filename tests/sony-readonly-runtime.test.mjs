@@ -40,14 +40,14 @@ function harness() {
     emit(type,event){if(hidListeners[type]) hidListeners[type](event);}
   };
   const timers=[];
-  const window = {setTimeout(fn){timers.push(fn);return timers.length;}};
   const context = {
     document:{getElementById:id=>elements[id]},
     navigator:{hid},
-    window,
+    setTimeout(fn){timers.push(fn);return timers.length;},
     console,
     Uint8Array, DataView, ArrayBuffer, Math, Number, Object, String, Promise,
   };
+  context.window = context;
   vm.createContext(context);
   vm.runInContext(read("sony-calibration-analysis.js"),context);
   vm.runInContext(read("sony-usb-observer.js"),context);
