@@ -8,7 +8,7 @@ Proporcionar una capa genérica para serializar operaciones de solicitud/respues
 ## Garantías implementadas
 - Solo ejecuta una transacción a la vez mediante una cola.
 - Exige funciones explícitas de envío, recepción y validación de respuesta.
-- Aplica un tiempo máximo de espera.
+- Aplica un tiempo máximo total compartido entre envío y recepción; el envío no puede quedar esperando indefinidamente.
 - Si el envío pudo haber comenzado, cualquier error posterior marca la sesión como incierta.
 - Una sesión incierta rechaza todas las operaciones siguientes.
 - La recuperación requiere una llamada explícita que representa un reinicio físico previo del mando; no envía comandos de recuperación.
@@ -18,11 +18,11 @@ Proporcionar una capa genérica para serializar operaciones de solicitud/respues
 ## Límites
 - Es una capa de coordinación, no una implementación de calibración.
 - La función de recuperación no detecta por sí misma que el usuario reinició el mando; la aplicación deberá exigir y guiar ese paso antes de llamarla.
-- El timeout no cancela una recepción HID que ya esté pendiente; por eso la sesión se bloquea y no se permite otra operación.
+- El timeout no cancela una operación HID subyacente que ya esté pendiente; por eso la sesión se bloquea y no se permite otra operación. La promesa tardía puede resolverse internamente, pero su resultado se ignora.
 - No respalda ni restaura valores de calibración.
 - Las pruebas son simuladas y no demuestran el comportamiento del firmware Sony.
 
 ## Pruebas
-El workflow `.github/workflows/sony-hid-transaction-guard.yml` ejecuta las pruebas aisladas con Node 22. Se prueban serialización, respuestas incorrectas, timeouts, respuestas tardías, errores de envío y recuperación explícita.
+El workflow `.github/workflows/sony-hid-transaction-guard.yml` ejecuta las pruebas aisladas con Node 22. Se prueban serialización, respuestas incorrectas, timeout durante envío y recepción, presupuesto de tiempo total, respuestas tardías, errores de envío, excepciones del validador y recuperación explícita.
 
 **Prohibición vigente:** no integrar este módulo con el transporte WebHID ni habilitar escrituras mientras no se complete la auditoría separada de DualShock 4 V1/V2 y DualSense y exista un plan de recuperación probado.
