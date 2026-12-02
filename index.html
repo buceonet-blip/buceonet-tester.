@@ -8,6 +8,7 @@
   <meta name="description" content="Buceonet Tester: probá los botones y joysticks de tu control.">
   <title>Buceonet Tester</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="usb-calibration.css">
 </head>
 <body>
   <header class="topbar">
@@ -186,9 +187,31 @@
       <p class="disclaimer">Este tester muestra las señales que el navegador recibe del control. No reemplaza una revisión técnica del hardware y no puede confirmar por sí solo el estado de componentes internos.</p>
     </section>
 
+    <section id="usbCalibration" class="panel usb-calibration-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HERRAMIENTA TÉCNICA</span>
+          <h2>Calibración USB · PS4 / PS5</h2>
+        </div>
+        <span class="small-tag">FASE 1</span>
+      </div>
+      <p class="usb-intro">Conectá un DualShock 4 o DualSense mediante un cable USB de datos. Esta primera etapa solamente identifica el mando y comprueba la conexión.</p>
+      <div class="usb-device-status">
+        <strong id="usbDeviceTitle">Ningún mando seleccionado</strong>
+        <small id="usbDeviceDetail">Conectá un DualShock 4 o DualSense por USB de datos.</small>
+        <small id="usbDeviceState">Esperando conexión</small>
+      </div>
+      <div class="usb-actions">
+        <button id="usbConnectButton" class="primary-button">Conectar mando por USB</button>
+        <button id="usbDisconnectButton" class="secondary-button" hidden>Desconectar</button>
+      </div>
+      <div class="usb-warning">Importante: por ahora no se escribe ni modifica ningún dato del mando. La calibración real y el guardado permanecerán deshabilitados hasta completar las verificaciones de seguridad. Requiere computadora con Chrome o Edge actualizado.</div>
+    </section>
+
     <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
   </main>
 
   <script src="script.js"></script>
+  <script src="usb-calibration.js"></script>
 </body>
 </html>
