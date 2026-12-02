@@ -132,14 +132,24 @@
     return "desconocida";
   }
   async function savePermanent() {
-    if (state.kind === "ds4") {
-      await send(0xa0, [10,2,0x3e,0x71,0x7f,0x89]);
-      await send(0xa0, [10,1,0]);
-    } else {
-      await send(0x80, [3,2,101,50,64,12]);
-      await receive(0x81);
-      await send(0x80, [3,1]);
-      await receive(0x81);
+    let unlockAttempted = false;
+    try {
+      unlockAttempted = true;
+      if (state.kind === "ds4") {
+        await send(0xa0, [10,2,0x3e,0x71,0x7f,0x89]);
+      } else {
+        await send(0x80, [3,2,101,50,64,12]);
+        await receive(0x81);
+      }
+    } finally {
+      if (unlockAttempted) {
+        if (state.kind === "ds4") {
+          await send(0xa0, [10,1,0]);
+        } else {
+          await send(0x80, [3,1]);
+          await receive(0x81);
+        }
+      }
     }
   }
   function showConnected(device) {
