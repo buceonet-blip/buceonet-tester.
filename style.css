@@ -706,11 +706,18 @@ footer span {
 }
 
 @media(max-width:760px) {
+  .hero {
+    max-width: 100%;
+    padding-left: 82px;
+    min-height: 76px;
+    text-align: left;
+  }
   .hero-logo {
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
     left: 0;
     top: 50%;
+    transform: translateY(-50%);
   }
   .container { padding: 30px 14px 20px; }
   .topbar { padding: 0 14px; height: 67px; }
