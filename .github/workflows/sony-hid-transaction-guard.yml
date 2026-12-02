@@ -35,5 +35,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Ejecutar pruebas del coordinador HID
+      - name: Ejecutar pruebas de seguridad y recorrido HID
         run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs tests/sony-range-analysis.test.mjs
