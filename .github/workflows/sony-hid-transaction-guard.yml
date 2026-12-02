@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "sony-hid-transaction-guard.js"
+      - "sony-calibration-parsers.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
+      - "tests/sony-calibration-parsers.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
   push:
     branches: ["feature/**"]
@@ -28,4 +30,4 @@ jobs:
         with:
           node-version: 22
       - name: Ejecutar pruebas del coordinador HID
-        run: node --test tests/sony-hid-transaction-guard.test.mjs
+        run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs
