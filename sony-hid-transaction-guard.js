@@ -1,8 +1,7 @@
 (function (root) {
   "use strict";
 
-  // Coordinador genérico de transacciones HID. No conoce dispositivos,
-  // no solicita permisos y no envía reportes por sí mismo.
+  // Coordinador genérico. No abre dispositivos ni envía reportes por sí mismo.
   function createTransactionGuard(options) {
     const defaultTimeoutMs = options && Number.isFinite(options.timeoutMs)
       ? Math.max(1, options.timeoutMs)
@@ -11,6 +10,17 @@
     let pending = 0;
     let uncertain = false;
     let reason = "";
+
+    function withTimeout(operation, timeoutMs, stage) {
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(
+          "Tiempo de espera agotado durante " + stage + "."
+        )), timeoutMs);
+      });
+      return Promise.race([Promise.resolve().then(operation), timeout])
+        .finally(() => clearTimeout(timer));
+    }
 
     function execute(send, receive, validate, timeoutMs) {
       if (typeof send !== "function" || typeof receive !== "function" ||
@@ -26,22 +36,17 @@
         }
 
         let sendAttempted = false;
+        const deadline = Date.now() + limit;
         try {
-          // Desde este punto el comando podría llegar al mando incluso si
-          // la promesa de envío falla: cualquier error bloquea la sesión.
+          // Incluso un rechazo de send() puede ocurrir después de transmitir.
           sendAttempted = true;
-          await send();
+          await withTimeout(send, Math.max(1, deadline - Date.now()), "el envío HID");
 
-          let timer;
-          const timeout = new Promise((_, reject) => {
-            timer = setTimeout(() => reject(new Error("Tiempo de espera agotado esperando la respuesta HID.")), limit);
-          });
-          let response;
-          try {
-            response = await Promise.race([Promise.resolve().then(receive), timeout]);
-          } finally {
-            clearTimeout(timer);
+          const remaining = deadline - Date.now();
+          if (remaining <= 0) {
+            throw new Error("Tiempo de espera agotado antes de recibir la respuesta HID.");
           }
+          const response = await withTimeout(receive, remaining, "la respuesta HID");
 
           if (validate(response) !== true) {
             throw new Error("La respuesta HID no coincide con la operación solicitada.");
