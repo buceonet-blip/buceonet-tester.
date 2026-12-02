@@ -103,3 +103,17 @@ El flujo actual de cuatro muestras y botón Finalizar no se puede adaptar con si
 - Estas pruebas verifican lógica de estados y bloqueo preventivo; no validan los protocolos HID ni sustituyen ensayos físicos controlados.
 
 La PR sigue en borrador. No fusionar ni desplegar. Agenda APK y BUCEONET – GARANTÍAS permanecen fuera del alcance.
+
+## Quinta revisión: análisis observacional de señales USB (2 dic 2026)
+
+Referencia técnica consultada: `martino-vigiani/sense-calibrator`, en particular `js/calib/sampling.js`, `js/calib/measure.js` y `js/calib/range-coverage.js`. Se estudió su enfoque de muestras provenientes de input reports, estabilidad temporal y cobertura angular. El módulo de Buceonet es una implementación independiente y no incorpora telemetría ni el código de la interfaz de Sense Calibrator.
+
+- Se creó `sony-calibration-analysis.js`, módulo puro y local para analizar reportes de entrada USB con ID `0x01`.
+- Decodifica los cuatro ejes de los sticks, calcula mediana y ruido de reposo, y estima cobertura angular, extremos y vueltas de cada stick.
+- No abre dispositivos, no solicita permisos, no envía Feature Reports, no modifica calibración y no accede a NVS.
+- Se añadieron pruebas con reportes simulados: formato de entrada, muestras insuficientes, datos inválidos, recorrido circular y sticks inmóviles.
+- GitHub Actions ejecutó las 18 pruebas combinadas: 18 aprobadas, 0 fallidas (ejecución 46930922647).
+- La simulación demuestra el comportamiento del analizador ante datos conocidos; no prueba todavía la interpretación de todos los reportes de mandos físicos ni valida la calibración.
+- El módulo aún no está conectado a la interfaz ni al flujo de WebHID. No habilitar calibración ni guardado permanente.
+
+Próxima comprobación técnica: capturar reportes de entrada reales con el mando conectado en modo de lectura, confirmar el formato y comparar las medidas con Gamepad API antes de diseñar la secuencia de calibración. La conexión y captura real debe incorporarse solo con controles de sesión, bloqueo y consentimiento ya revisados.
