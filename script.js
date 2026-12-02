@@ -608,37 +608,54 @@
 
     if (valid.length < 2) return;
 
-    // Completa sectores vacíos con el valor del sector válido más cercano.
+    // Interpola únicamente para dibujar los sectores sin muestras.
+    // La medición de circularidad sigue usando exclusivamente puntos reales.
     const filled = sectors.map((value, index) => {
       if (value !== null) return value;
 
-      let nearest = null;
-      let nearestDistance = Infinity;
+      let previous = null;
+      let next = null;
+      let previousSteps = 0;
+      let nextSteps = 0;
 
-      valid.forEach(item => {
-        const direct = Math.abs(item.index - index);
-        const distance = Math.min(direct, 72 - direct);
-
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = item.value;
+      for (let step = 1; step < 72; step++) {
+        const candidate = (index - step + 72) % 72;
+        if (sectors[candidate] !== null) {
+          previous = sectors[candidate];
+          previousSteps = step;
+          break;
         }
-      });
+      }
 
-      return nearest || 0;
+      for (let step = 1; step < 72; step++) {
+        const candidate = (index + step) % 72;
+        if (sectors[candidate] !== null) {
+          next = sectors[candidate];
+          nextSteps = step;
+          break;
+        }
+      }
+
+      if (previous === null) return next ?? 0;
+      if (next === null) return previous;
+
+      const span = previousSteps + nextSteps;
+      const progress = span ? previousSteps / span : 0;
+      return previous + (next - previous) * progress;
     });
 
+    // Construye un único contorno cerrado, empezando en el sector 0
+    // (lado derecho) y recorriendo los 360 grados sin dejar una costura.
     ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
 
     for (let i = 0; i < 72; i++) {
       const angle = (i * 5) * Math.PI / 180;
       const distance = filled[i] * radius;
-
       const px = centerX + Math.cos(angle) * distance;
       const py = centerY - Math.sin(angle) * distance;
 
-      ctx.lineTo(px, py);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
     }
 
     ctx.closePath();
