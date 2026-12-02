@@ -14,6 +14,24 @@
   // Defensa adicional: impedir por captura cualquier acción de escritura si otro script
   // intenta volver a habilitar un botón antes de que el usuario acepte.
   const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
+  // Protección en la propia entrada de las operaciones: no depender solo del estado
+  // disabled de los botones. Cubre también llamadas desde otros controles o scripts.
+  const protectedActions=['flash_all_changes','reboot_controller','nvsunlock','calibrate_stick_centers','ds5_finetune','executeSelectedCenterCalibration','executeSelectedRangeCalibration','finetune_quick_calibrate_center','finetune_quick_calibrate_range','calib_next','quick_calibrate_instead'];
+  function protectAction(name){
+   const original=window[name];
+   if(typeof original!=='function'||original.__buceonetGuarded)return;
+   const guarded=function(...args){
+    if(!consent.checked){
+     const state=document.getElementById('buceonet-calibration-state');
+     if(state)state.textContent='Primero leé y aceptá el aviso de responsabilidad para habilitar esta acción.';
+     return;
+    }
+    return original.apply(this,args);
+   };
+   guarded.__buceonetGuarded=true;
+   window[name]=guarded;
+  }
+  protectedActions.forEach(protectAction);
   document.addEventListener('click',function(event){
    const button=event.target.closest&&event.target.closest('button[onclick]');
    if(!button||consent.checked)return;
