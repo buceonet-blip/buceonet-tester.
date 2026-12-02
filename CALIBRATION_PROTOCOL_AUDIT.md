@@ -88,3 +88,18 @@ La lectura directa de `js/ds5.js` de Sense Calibrator revela un riesgo adicional
 
 ### Consecuencia para Buceonet
 El flujo actual de cuatro muestras y botón Finalizar no se puede adaptar con simples retoques. Hay que sustituirlo por una máquina de estados que distinga: desconectado, conectado, calibración iniciada, muestras en curso, resultado pendiente de confirmación, sesión incierta/bloqueada y guardado confirmado. Si la sesión queda incierta, la aplicación debe detenerse y explicar que hace falta reiniciar el mando; nunca intentar cerrar una sesión parcial automáticamente.
+
+## Cuarta revisión: máquina de estados y pruebas automatizadas (2 dic 2026)
+
+- Se creó `sony-calibration-state.js` como motor aislado de transiciones. Todavía no está conectado a la interfaz ni al módulo WebHID.
+- El motor diferencia conexión, inicio, muestreo, revisión, guardado, sesión incierta y desconexión.
+- Una desconexión, pérdida de dispositivo, timeout o fallo después de que un comando pudo llegar durante una transacción activa conduce a `sessionUncertain`.
+- Desde `sessionUncertain` no se permite iniciar otra operación ni guardar. Solo un reinicio físico del mando devuelve el flujo a desconectado; luego se debe reconectar desde cero.
+- No se ejecuta ningún cierre automático de sesión ni se confirma una calibración parcial.
+- La desconexión durante la revisión posterior a una sesión ya finalizada se trata como desconexión normal; no es una transacción HID activa.
+- `canSendHidCommand()` devuelve siempre `false`. Este motor no habilita ni envía comandos físicos.
+- Se agregaron 10 pruebas específicas de transiciones y se corrigieron las pruebas existentes para usar módulos ES de Node.
+- GitHub Actions ejecutó las 13 pruebas combinadas: 13 aprobadas, 0 fallidas (ejecución 46930355727).
+- Estas pruebas verifican lógica de estados y bloqueo preventivo; no validan los protocolos HID ni sustituyen ensayos físicos controlados.
+
+La PR sigue en borrador. No fusionar ni desplegar. Agenda APK y BUCEONET – GARANTÍAS permanecen fuera del alcance.
