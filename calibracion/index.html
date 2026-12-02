@@ -74,7 +74,7 @@
      for(const pad of pads){
       if(!pad||!pad.connected)continue;
       const id=String(pad.id||'');
-      if(/sony|dualshock|dualsense|wireless controller|054c/i.test(id)){
+      if(/sony|dualshock|dualsense|054c/i.test(id)){
        detected=pad;break;
       }
      }
