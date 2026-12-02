@@ -46,3 +46,25 @@ Hallazgos de lectura del código:
 - Revisar por separado la licencia y condiciones de Sense Calibrator antes de reutilizar código; usarlo como referencia de comportamiento no implica copiarlo.
 - No integrar analítica ni envío de datos del mando.
 
+
+
+## Segunda revisión comparativa (2 dic 2026)
+
+Se revisó también el flujo de la aplicación Sense Calibrator y los métodos concretos de DualShock Tools. Esto confirma que el prototipo actual no debe habilitarse todavía:
+
+### Diferencias importantes encontradas
+- El prototipo actual solicita cuatro muestras fijas en las esquinas. Sense Calibrator no considera suficiente contar cuatro clics: su asistente guiado observa los reportes de entrada en vivo, comprueba estabilidad, desplazamiento y tolerancias antes de aceptar las posiciones.
+- El prototipo actual termina el recorrido después de 15 segundos. Sense Calibrator mide cobertura angular por sectores, continuidad de muestras y estabilidad; un temporizador por sí solo no demuestra que se hayan recorrido todos los extremos.
+- Sense Calibrator protege la operación con una cola exclusiva, timeout por respuesta, rechazo de respuestas incoherentes y bloqueo de la conexión tras un timeout. El prototipo actual no tiene todavía estas protecciones completas.
+- El código de Sense Calibrator contiene módulos de telemetría y diagnóstico. No se debe copiar su aplicación completa ni importar esos módulos. La adaptación debe limitarse al protocolo HID necesario y mantener todo el procesamiento local, sin subir datos del mando.
+- La licencia de Sense Calibrator también es MIT (Copyright 2026 Martino Vigiani). Si se reutiliza una porción sustancial, conservar su aviso y licencia, además de los avisos de DualShock Tools.
+- DualShock Tools confirma para DS4 dos respuestas separadas en calibración (0x91 y 0x92), además de las secuencias de desbloqueo/bloqueo NVS específicas de DS4. No compartir el protocolo NVS de PS5 con PS4.
+- El código upstream de DS4 y DS5 incluye llamadas de analítica. No trasladar esas llamadas ni sus datos a Buceonet Tester.
+
+### Decisión técnica
+1. Rehacer el asistente de centro del DualSense usando medición en vivo y criterios verificables; no usar cuatro muestras por clic como sustituto.
+2. Rehacer el asistente de recorrido con medición de cobertura real, no con un mínimo de tiempo.
+3. Mantener DS4 como implementación separada, con validación de ambas respuestas 0x91/0x92 y su protocolo NVS independiente.
+4. Mantener deshabilitada toda escritura HID mientras no existan pruebas automatizadas de protocolo y validación física controlada.
+5. No incorporar código de telemetría, analítica, juego, diagnóstico remoto ni transmisión de identificadores.
+6. El prototipo actual es únicamente una maqueta de interfaz y flujo; no es apto para conectar mandos ni para uso en taller.
