@@ -147,3 +147,12 @@ Próxima comprobación técnica: capturar reportes de entrada reales con el mand
 - La primera ejecución de esta nueva batería falló por una diferencia entre el objeto `window` y `globalThis` en el simulador de pruebas, no por una orden enviada al mando. Se corrigió el entorno simulado y se repitió el workflow.
 - GitHub Actions ejecutó las 29 pruebas combinadas: 29 aprobadas, 0 fallidas (ejecución 46931924820).
 - Estas pruebas ejercitan la lógica de la interfaz y eventos simulados; no sustituyen una prueba física ni confirman el formato de los reportes de cada revisión de mando.
+
+## Novena revisión: formato de los reportes de entrada (2 dic 2026)
+
+- Se contrastó el decodificador de cuatro ejes con `parseSticks()` de `martino-vigiani/sense-calibrator/js/calib/measure.js`.
+- Para DualSense USB, Sense Calibrator acepta report ID `0x01`, exige al menos cuatro bytes y lee LX, LY, RX y RY de los bytes 0 a 3 del `DataView`, normalizando cada valor con `(valor - 127.5) / 127.5`.
+- El módulo local de Buceonet aplica el mismo formato de entrada y la misma normalización; no incorpora el resto de la aplicación ni su telemetría.
+- El probe de hardware de Sense Calibrator también utiliza esa función de parseo para los reportes de entrada.
+- La coincidencia de código de referencia valida que el formato esperado para DualSense USB está alineado con esa implementación; no confirma por sí sola que todas las revisiones DS4 tengan idéntico comportamiento ni sustituye una captura real.
+- Referencia: https://github.com/martino-vigiani/sense-calibrator/blob/main/js/calib/measure.js
