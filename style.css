@@ -9,8 +9,8 @@
   --line: #263744;
   --text: #f3f7fa;
   --muted: #9aabb8;
-  --cyan: #18d7e8;
-  --green: #64f59a;
+  --cyan: #d6ad55;
+  --green: #f2d27a;
   --red: #ff647c;
 }
 
@@ -54,7 +54,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: linear-gradient(135deg, #17d8e8, #47f39a);
+  background: linear-gradient(135deg, #a8792a, #f4d889);
   color: #061015;
   font-size: 25px;
   font-weight: 900;
@@ -197,7 +197,7 @@ button {
 }
 
 .primary-button {
-  background: linear-gradient(100deg, var(--cyan), var(--green));
+  background: linear-gradient(100deg, #a8792a, #f4d889);
   color: #061015;
 }
 
@@ -284,24 +284,24 @@ button:disabled {
 }
 
 .test-button.active {
-  background: #0c514b;
+  background: #59421c;
   border-color: var(--green);
   color: #fff;
-  box-shadow: 0 0 15px #4cf2a455;
+  box-shadow: 0 0 15px #e8c56b55;
 }
 
 .test-button.tested {
-  background: #123f32;
+  background: #3e3019;
   border: 1px solid var(--green);
   color: var(--green);
-  box-shadow: inset 0 0 8px #64f59a18;
+  box-shadow: inset 0 0 8px #f2d27a18;
 }
 
 .test-button.tested.active {
-  background: #087b51;
+  background: #8a6425;
   border-color: #8affb5;
   color: #fff;
-  box-shadow: 0 0 17px #64f59a99;
+  box-shadow: 0 0 17px #f2d27a66;
 }
 
 .dpad .test-button {
