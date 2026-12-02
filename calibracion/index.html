@@ -11,16 +11,24 @@
   const consent=document.getElementById('buceonet-calibration-accepted');
   if(!consent||consent.dataset.bound==='1')return;
   consent.dataset.bound='1';
-  const ids=['four-step-center-calib','quick-center-calib','range-calib','ds5finetune'];
+  // Bloquear todas las acciones que puedan modificar el mando, no solo los botones principales.
+  // Se mantienen disponibles la conexión, desconexión y las consultas de solo lectura.
+  const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
   function getButtons(){
-   return [...new Set([...ids.map(id=>document.getElementById(id)).filter(Boolean),
-    ...document.querySelectorAll('#quick-center-calib-group > button,#range-calib-group > button')])];
+   return [...document.querySelectorAll('button[onclick]')].filter(b=>{
+    const action=(b.getAttribute('onclick')||'').replace(/\\s+/g,'');
+    return !safeActions.includes(action);
+   });
   }
   function apply(){
    const ok=consent.checked;
-   getButtons().forEach(b=>b.disabled=!ok);
+   getButtons().forEach(b=>{
+    if(b.dataset.buceonetOriginalDisabled===undefined)b.dataset.buceonetOriginalDisabled=b.disabled?'1':'0';
+    b.disabled=b.dataset.buceonetOriginalDisabled==='1'||!ok;
+    b.setAttribute('aria-disabled',String(b.disabled));
+   });
    const state=document.getElementById('buceonet-calibration-state');
-   if(state)state.textContent=ok?'Aceptación registrada. Ya podés utilizar las opciones de calibración.':'Podés conectar el joystick y observar los análogos. Las opciones de calibración se habilitan al aceptar el aviso.';
+   if(state)state.textContent=ok?'Aceptación registrada. Ya podés utilizar las opciones de calibración.':'Podés conectar el joystick y observar los análogos. Todas las acciones que modifican el mando permanecen bloqueadas hasta aceptar el aviso.';
   }
   consent.addEventListener('change',apply);apply();
   new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
