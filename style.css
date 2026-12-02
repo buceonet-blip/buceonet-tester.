@@ -761,3 +761,25 @@ footer span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Panel integrado de calibración: el calibrador vive en un iframe aislado. */
+.calibration-panel { margin: 20px 0; }
+.calibration-intro, .calibration-warning p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.calibration-warning {
+  border: 1px solid #8d682e;
+  background: #302414;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+.calibration-warning strong { color: #f4d889; font-size: 13px; }
+.calibration-warning p { color: #e7d8ba; margin: 8px 0 12px; }
+.calibration-accept { display: flex; gap: 10px; align-items: flex-start; color: #fff1d0; font-size: 12px; line-height: 1.5; }
+.calibration-accept input { margin-top: 2px; accent-color: #d6ad55; }
+.calibration-frame-wrap { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #101820; }
+.calibration-frame-wrap iframe { display: block; width: 100%; height: min(1050px, 82vh); min-height: 720px; border: 0; background: #212529; }
+@media (max-width: 600px) {
+  .calibration-frame-wrap iframe { height: 82vh; min-height: 650px; }
+  .calibration-panel { padding: 17px; }
+}
