@@ -126,10 +126,10 @@ test("la cobertura limita el umbral al rango normalizado y no se infla por diago
   assert.ok(result.right.coveragePercent >= 90, JSON.stringify(result.right));
 });
 
-test("dos vueltas con menos de 120 muestras no se declaran completas", () => {
+test("dos vueltas en cada sentido con menos de 120 muestras no se declaran completas", () => {
   const analyzer = createRangeAnalyzer();
-  feedTurns(analyzer, 0, Math.PI * 2, 10);
-  feedTurns(analyzer, Math.PI * 2, 0, 10);
+  feedTurns(analyzer, 0, Math.PI * 2 * 2.25, 15);
+  feedTurns(analyzer, Math.PI * 2 * 2.25, 0, 15);
   const result = analyzer.snapshot();
   assert.ok(result.left.coveragePercent >= 90, JSON.stringify(result.left));
   assert.ok(result.left.turns >= 2);
