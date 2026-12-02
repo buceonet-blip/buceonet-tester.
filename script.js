@@ -860,15 +860,16 @@
   });
 
   // WHATSAPP DEL TESTER
+  // Navega en la misma pestaña: al volver desde WhatsApp, el navegador
+  // recupera el Tester en lugar de dejar una pestaña vacía abierta.
 
   $("whatsappButton").addEventListener("click", () => {
     const message = encodeURIComponent(
       "Hola Buceonet, probé mi control con el Tester y quisiera consultar por una revisión."
     );
 
-    window.open(
-      `https://wa.me/59899525777?text=${message}`,
-      "_blank"
+    window.location.assign(
+      `https://wa.me/59899525777?text=${message}`
     );
   });
 
