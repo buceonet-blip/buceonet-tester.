@@ -3,7 +3,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { createTransactionGuard } = require("../sony-hid-transaction-guard.js");
@@ -94,4 +93,37 @@ test("no permite declarar recuperación mientras haya una transacción pendiente
   release("ok");
   await pending;
   assert.equal(guard.snapshot().pending, 0);
+});
+
+test("un envío que nunca termina también agota el tiempo y bloquea la sesión", async () => {
+  const guard = createTransactionGuard({ timeoutMs: 10 });
+  let receives = 0;
+  await assert.rejects(
+    guard.execute(() => new Promise(() => {}), async () => { receives++; return "ok"; }, value => value === "ok"),
+    /agotado durante el envío/
+  );
+  assert.equal(receives, 0);
+  assert.equal(guard.snapshot().uncertain, true);
+});
+
+test("el tiempo total incluye envío y recepción, no reinicia el reloj en cada etapa", async () => {
+  const guard = createTransactionGuard({ timeoutMs: 25 });
+  await assert.rejects(
+    guard.execute(
+      () => new Promise(resolve => setTimeout(resolve, 15)),
+      () => new Promise(resolve => setTimeout(() => resolve("ok"), 20)),
+      value => value === "ok"
+    ),
+    /agotado/
+  );
+  assert.equal(guard.snapshot().uncertain, true);
+});
+
+test("una excepción del validador bloquea la sesión", async () => {
+  const guard = createTransactionGuard();
+  await assert.rejects(
+    guard.execute(async () => {}, async () => "dato", () => { throw new Error("validador falló"); }),
+    /validador falló/
+  );
+  assert.equal(guard.snapshot().uncertain, true);
 });
