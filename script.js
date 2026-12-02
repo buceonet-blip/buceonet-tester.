@@ -232,7 +232,7 @@
     // La GUI de calibración solo admite mandos Sony compatibles.
     // El Tester general sigue aceptando Xbox y Nintendo normalmente.
     const id = connected && gamepad ? String(gamepad.id || "") : "";
-    const sonyController = /sony|dualshock|dualsense|wireless controller|054c/i.test(id);
+    const sonyController = /sony|dualshock|dualsense|054c/i.test(id);
 
     frame.contentWindow.postMessage({
       source: "buceonet-tester",
