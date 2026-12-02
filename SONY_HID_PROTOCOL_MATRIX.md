@@ -194,3 +194,17 @@ Interpretación para WebHID: el evento proporciona el identificador del reporte 
 - **No confirmado:** que todos los firmwares/revisiones DS4 tengan comportamiento idéntico; tampoco quedan validadas las respuestas a comandos Feature Report de calibración.
 
 El analizador común actual acepta reportes 0x01 con cuatro bytes o más. Antes de convertirlo en un adaptador de producción debe añadirse validación específica por familia/reporte, evitando aceptar tramas truncadas que casualmente contengan cuatro bytes.
+## Estructura de lectura USB del DualSense: cotejo adicional
+
+El kernel Linux define para DualSense el reporte de entrada USB ID 0x01 y tamaño de reporte 64 bytes, y su estructura común comienza con cuatro bytes de ejes en orden X, Y, RX, RY. La estructura común se declara explícitamente como el tamaño USB menos el byte de Report ID. Esto respalda el orden de los cuatro primeros valores, pero la longitud que recibe WebHID debe medirse como DataView y no deducirse a ciegas del tamaño total HID.
+
+Fuente técnica: Linux kernel, drivers/hid/hid-playstation.c: https://github.com/torvalds/linux/blob/master/drivers/hid/hid-playstation.c
+
+### Alcance de la evidencia DualSense
+
+- **Confirmado por fuente técnica:** reporte USB ID 0x01; cuatro ejes iniciales X, Y, RX, RY; tamaño total del reporte USB 64 bytes en la estructura del kernel.
+- **Confirmado en taller por el usuario:** lectura USB correcta en un DualSense estándar.
+- **Pendiente de captura registrada:** longitud exacta del DataView WebHID y valores crudos en reposo/extremos de la unidad probada.
+- **No confirmado:** compatibilidad de DualSense Edge, que permanece excluido; ni respuestas físicas a los Feature Reports de calibración.
+
+Nota: el kernel Linux también define una trama Bluetooth distinta (ID 0x31 y 78 bytes). La primera etapa de BUCEONET TESTER se limita a USB y no debe aceptar por accidente reportes Bluetooth como si fueran USB.
