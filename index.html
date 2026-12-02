@@ -54,9 +54,14 @@
         <p>La calibración modifica datos internos del mando. Un procedimiento incorrecto, una desconexión o una batería descargada durante la escritura pueden dejar el control inutilizable. No calibres para intentar reparar un drift mecánico sin reemplazar primero el módulo defectuoso. El procedimiento queda bajo tu responsabilidad.</p>
         <label class="calibration-accept"><input id="calibrationAccept" type="checkbox"> Leí el aviso y acepto realizar el procedimiento bajo mi responsabilidad.</label>
       </div>
-      <button id="openCalibration" class="primary-button" type="button" disabled>Entrar al calibrador</button>
-      <p id="calibrationHelp" class="hint">El calibrador se cargará aquí mismo, sin abrir otra página. No disponible desde Android ni desde navegadores sin WebHID.</p>
+      <button id="openCalibration" class="primary-button" type="button" disabled>Cargar calibrador</button>
+      <button id="exitCalibration" class="secondary-button" type="button" hidden>Volver al Tester</button>
+      <p id="calibrationHelp" class="hint">Primero aceptá el aviso. Luego cargá el calibrador y presioná «Calibrar» para habilitar sus controles.</p>
       <div id="calibrationFrameWrap" class="calibration-frame-wrap" hidden>
+        <div id="calibrationGate" class="calibration-gate">
+          <strong>Calibrador cargado</strong>
+          <span>Presioná «Calibrar» para habilitar los controles de DualShock-Tools.</span>
+        </div>
         <iframe id="calibrationFrame" title="Calibrador original DualShock-Tools" loading="lazy" allow="usb; hid" referrerpolicy="no-referrer"></iframe>
       </div>
     </section>
