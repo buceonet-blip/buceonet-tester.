@@ -11,6 +11,19 @@
   const consent=document.getElementById('buceonet-calibration-accepted');
   if(!consent||consent.dataset.bound==='1')return;
   consent.dataset.bound='1';
+  // Defensa adicional: impedir por captura cualquier acción de escritura si otro script
+  // intenta volver a habilitar un botón antes de que el usuario acepte.
+  const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
+  document.addEventListener('click',function(event){
+   const button=event.target.closest&&event.target.closest('button[onclick]');
+   if(!button||consent.checked)return;
+   const action=(button.getAttribute('onclick')||'').replace(/\\s+/g,'');
+   if(safeActions.includes(action))return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   const state=document.getElementById('buceonet-calibration-state');
+   if(state)state.textContent='Primero leé y aceptá el aviso de responsabilidad para habilitar esta acción.';
+  },true);
   // Bloquear todas las acciones que puedan modificar el mando, no solo los botones principales.
   // Se mantienen disponibles la conexión, desconexión y las consultas de solo lectura.
   const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
