@@ -228,11 +228,17 @@
   function notifyCalibrationFrame(connected, gamepad) {
     const frame = $("calibrationFrame");
     if (!frame || !frame.contentWindow) return;
+
+    // La GUI de calibración solo admite mandos Sony compatibles.
+    // El Tester general sigue aceptando Xbox y Nintendo normalmente.
+    const id = connected && gamepad ? String(gamepad.id || "") : "";
+    const sonyController = /sony|dualshock|dualsense|wireless controller|054c/i.test(id);
+
     frame.contentWindow.postMessage({
       source: "buceonet-tester",
       type: "gamepad-status",
-      connected: Boolean(connected),
-      id: connected && gamepad ? String(gamepad.id || "Control detectado") : ""
+      connected: Boolean(connected && sonyController),
+      id: connected && sonyController ? id : ""
     }, location.origin);
   }
 
