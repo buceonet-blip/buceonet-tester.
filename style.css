@@ -110,6 +110,17 @@ body {
   text-align: center;
   margin: 12px auto 30px;
   max-width: 650px;
+  position: relative;
+}
+
+.hero-logo {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  left: -132px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .eyebrow {
@@ -695,6 +706,12 @@ footer span {
 }
 
 @media(max-width:760px) {
+  .hero-logo {
+    width: 64px;
+    height: 64px;
+    left: 0;
+    top: 50%;
+  }
   .container { padding: 30px 14px 20px; }
   .topbar { padding: 0 14px; height: 67px; }
   .status-pill { font-size: 9px; padding: 7px 9px; }
