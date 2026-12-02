@@ -125,3 +125,32 @@ test("la cobertura limita el umbral al rango normalizado y no se infla por diago
   assert.ok(result.left.coveragePercent >= 90, JSON.stringify(result.left));
   assert.ok(result.right.coveragePercent >= 90, JSON.stringify(result.right));
 });
+
+
+test("un recorrido rápido con pocos datos no se declara completo", () => {
+  const analyzer = createRangeAnalyzer();
+  feedTurns(analyzer, 0, Math.PI * 2);
+  feedTurns(analyzer, Math.PI * 2, 0);
+  const result = analyzer.snapshot();
+  assert.ok(result.left.coveragePercent >= 90, JSON.stringify(result.left));
+  assert.ok(result.left.turns >= 2);
+  assert.equal(result.left.enoughSamples, false);
+  assert.equal(result.left.complete, false);
+  assert.equal(result.complete, false);
+});
+
+test("evalúa cada stick por separado y exige que ambos terminen", () => {
+  const analyzer = createRangeAnalyzer();
+  const pushLeft = angle => analyzer.push({
+    lx: 0.92 * Math.cos(angle),
+    ly: 0.92 * Math.sin(angle),
+    rx: 0,
+    ry: 0
+  });
+  for (let angle = 0; angle <= Math.PI * 2 * 2.5; angle += Math.PI / 60) pushLeft(angle);
+  for (let angle = Math.PI * 2 * 2.5; angle >= 0; angle -= Math.PI / 60) pushLeft(angle);
+  const result = analyzer.snapshot();
+  assert.equal(result.left.complete, true, JSON.stringify(result.left));
+  assert.equal(result.right.complete, false);
+  assert.equal(result.complete, false);
+});
