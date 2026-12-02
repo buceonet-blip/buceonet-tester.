@@ -174,3 +174,23 @@ El usuario confirmó que la conexión y lectura USB de solo lectura funcionaron 
 | DualSense estándar | Revisión no indicada | Lectura USB confirmada en prueba física |
 
 Esta evidencia confirma la comunicación USB de lectura en las unidades probadas. No confirma por sí sola que todos los offsets, escalas y reportes de entrada sean idénticos entre revisiones, ni valida las respuestas a Feature Reports de calibración. Tampoco autoriza iniciar/finalizar sesiones, guardar NVS ni enviar comandos de escritura. La calibración permanece bloqueada y requiere pruebas independientes por modelo.
+
+## Estructura de lectura USB del DualShock 4: cotejo adicional
+
+La documentación del descriptor HID del DS4 asigna el reporte de entrada 0x01 a cuatro valores de eje consecutivos (X/Y del stick izquierdo y X/Y del derecho), cada uno de 8 bits y rango lógico 0–255. El código del kernel Linux identifica el reporte USB 0x01 como el reporte completo de entrada del DS4 y define un tamaño de reporte USB de 64 bytes. Chromium también reconoce los cuatro ejes en ese orden.
+
+Referencias consultadas:
+- PS4 Developer Wiki, descriptor USB del DS4: https://www.psdevwiki.com/ps4/DS4-USB
+- Linux hid-playstation.c, constantes y parser del DS4 USB: https://cos.googlesource.com/third_party/kernel/+/de95a8ba0dc74331e635bd52c9612110a85a0496/drivers/hid/hid-playstation.c
+- Chromium dualshock4_controller.cc, estructura y mapeo de ejes: https://chromium.googlesource.com/chromium/src/+/HEAD/device/gamepad/dualshock4_controller.cc
+
+Interpretación para WebHID: el evento proporciona el identificador del reporte por separado (event.reportId) y los bytes de datos en event.data; por ello, el adaptador debe confirmar en una captura real el tamaño del DataView y tratar sus primeros cuatro bytes como candidatos a LX, LY, RX y RY solo después de comprobar reportId === 0x01. No se debe confundir el tamaño de reporte HID del descriptor con la longitud del DataView entregado por el navegador.
+
+### Alcance de la evidencia DS4
+
+- **Confirmado por fuente técnica:** reporte USB DS4 ID 0x01; cuatro ejes de 8 bits en orden LX, LY, RX, RY; rango lógico 0–255.
+- **Confirmado en taller por el usuario:** lectura USB correcta en un DS4 V1 JDM-011 y un DS4 V2 JDM-040.
+- **Pendiente de captura registrada:** longitud exacta del DataView de WebHID en cada una de esas dos unidades, además de una comparación de los valores crudos de cada eje en reposo y extremos.
+- **No confirmado:** que todos los firmwares/revisiones DS4 tengan comportamiento idéntico; tampoco quedan validadas las respuestas a comandos Feature Report de calibración.
+
+El analizador común actual acepta reportes 0x01 con cuatro bytes o más. Antes de convertirlo en un adaptador de producción debe añadirse validación específica por familia/reporte, evitando aceptar tramas truncadas que casualmente contengan cuatro bytes.
