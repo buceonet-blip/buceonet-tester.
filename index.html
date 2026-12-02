@@ -190,49 +190,46 @@
     <section id="sonyCalibration" class="panel sony-calibration-panel">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">HERRAMIENTA AVANZADA · SOLO SONY</span>
-          <h2>Recalibración real de analógicos</h2>
+          <span class="eyebrow">DIAGNÓSTICO USB · SOLO LECTURA</span>
+          <h2>Medición de analógicos Sony</h2>
         </div>
-        <span class="small-tag">USB · PS4 / PS5</span>
+        <span class="small-tag">PS4 / PS5</span>
       </div>
-      <p class="sony-intro">Conectá un DualShock 4 o DualSense por cable USB de datos desde una computadora con Chrome o Edge.</p>
+      <p class="sony-intro">Conectá un DualShock 4 o DualSense por cable USB de datos a una computadora con Chrome o Edge. Esta etapa solamente lee las señales del mando: no calibra, no guarda y no cambia ningún ajuste interno.</p>
       <div class="sony-actions">
-        <button id="sonyConnect" class="primary-button">Conectar mando Sony por USB</button>
-        <button id="sonyDisconnect" class="secondary-button" disabled>Desconectar</button>
+        <button id="sonyReadConnect" class="primary-button">Conectar y leer por USB</button>
+        <button id="sonyReadDisconnect" class="secondary-button" disabled>Desconectar</button>
       </div>
-      <div id="sonyStatus" class="sony-status" role="status" aria-live="polite">Todavía no hay un mando Sony conectado por USB.</div>
-      <div id="sonyDeviceInfo" class="sony-device-info" hidden></div>
-      <div id="sonyCalibrationControls" hidden>
-        <div class="sony-warning">
-          <strong>Importante: procedimiento bajo tu responsabilidad.</strong>
-          <p>La calibración escribe datos internos del mando. No desconectes el cable ni cierres esta página durante el procedimiento. Primero se realizan cambios de prueba; el guardado permanente es una acción separada.</p>
-        </div>
-        <div class="sony-calibration-grid">
-          <article class="sony-step-card">
-            <h3>1. Centrar los analógicos</h3>
-            <p>El asistente te guiará por cuatro posiciones. Mové ambos sticks hasta cada esquina indicada y soltálos antes de tomar la muestra.</p>
-            <button id="sonyCenterStart" class="primary-button">Iniciar centrado</button>
-            <div id="sonyCenterProgress" class="sony-progress">Pendiente.</div>
-            <button id="sonyCenterSample" class="secondary-button" disabled>Tomar muestra de esta posición</button>
-            <button id="sonyCenterFinish" class="secondary-button" disabled>Finalizar centrado</button>
-          </article>
-          <article class="sony-step-card">
-            <h3>2. Ajustar el recorrido</h3>
-            <p>Girá ambos sticks lentamente por todo el borde, al menos dos vueltas en cada sentido. El mando registra el recorrido durante la prueba.</p>
-            <button id="sonyRangeStart" class="primary-button">Iniciar recorrido</button>
-            <div id="sonyRangeProgress" class="sony-progress">Pendiente.</div>
-            <button id="sonyRangeFinish" class="secondary-button" disabled>Finalizar recorrido</button>
-          </article>
-        </div>
-        <div class="sony-save-row">
-          <div>
-            <strong>3. Guardado permanente</strong>
-            <p>Usá esta opción solamente después de comprobar el resultado. No se guarda automáticamente.</p>
+      <div id="sonyReadStatus" class="sony-status" role="status" aria-live="polite">Esperando conexión USB.</div>
+      <div id="sonyReadDevice" class="sony-device-info" hidden></div>
+      <div id="sonyReadLive" class="sony-read-grid" hidden>
+        <article class="sony-step-card">
+          <h3>Señales en vivo</h3>
+          <div class="sony-axis-grid">
+            <div><small>IZQUIERDO X</small><strong id="sonyLX">—</strong></div>
+            <div><small>IZQUIERDO Y</small><strong id="sonyLY">—</strong></div>
+            <div><small>DERECHO X</small><strong id="sonyRX">—</strong></div>
+            <div><small>DERECHO Y</small><strong id="sonyRY">—</strong></div>
           </div>
-          <button id="sonySave" class="primary-button" disabled>Guardar cambios permanentemente</button>
-        </div>
+          <p class="sony-progress">Reportes válidos recibidos: <strong id="sonyReportCount">0</strong></p>
+        </article>
+        <article class="sony-step-card">
+          <h3>Medición de reposo</h3>
+          <p>Soltá ambos sticks y mantenelos quietos. Se medirán durante cinco segundos.</p>
+          <button id="sonyRestStart" class="secondary-button" disabled>Medir reposo (5 segundos)</button>
+          <div id="sonyRestResult" class="sony-progress">Todavía no hay medición.</div>
+        </article>
+        <article class="sony-step-card sony-range-card">
+          <h3>Recorrido de los analógicos</h3>
+          <p>Iniciá la lectura y girá cada stick lentamente por todo el borde. Finalizá cuando hayas completado varias vueltas.</p>
+          <div class="sony-actions">
+            <button id="sonyRangeReadStart" class="secondary-button" disabled>Iniciar lectura</button>
+            <button id="sonyRangeReadFinish" class="secondary-button" disabled>Finalizar y ver resultado</button>
+          </div>
+          <div id="sonyRangeResult" class="sony-progress">Recorrido pendiente.</div>
+        </article>
       </div>
-      <p class="sony-footnote">Esta función requiere computadora y navegador compatible con WebHID. No funciona desde Chrome en Android. Xbox y Nintendo conservan únicamente las pruebas visuales.</p>
+      <p class="sony-footnote">Importante: esta pantalla no realiza recalibración real ni escritura permanente. Xbox y Nintendo mantienen sus pruebas visuales habituales. WebHID requiere computadora; no funciona desde Chrome en Android.</p>
     </section>
 
     <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
