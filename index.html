@@ -188,9 +188,33 @@
       <p class="disclaimer">Este tester muestra las señales que el navegador recibe del control. No reemplaza una revisión técnica del hardware y no puede confirmar por sí solo el estado de componentes internos.</p>
     </section>
 
+
+    <section id="usbCalibration" class="panel usb-calibration-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HERRAMIENTA TÉCNICA</span>
+          <h2>Identificación USB · PS4 / PS5</h2>
+        </div>
+        <span class="small-tag">FASE 1 · SOLO LECTURA</span>
+      </div>
+      <p class="usb-intro">Conectá un DualShock 4 V1/V2 o DualSense mediante un cable USB de datos. En esta etapa verificamos la identificación y la conexión del mando, sin modificarlo.</p>
+      <div class="usb-device-status">
+        <strong id="usbDeviceTitle">Ningún mando seleccionado</strong>
+        <small id="usbDeviceDetail">Conectá un DualShock 4 o DualSense por USB de datos.</small>
+        <small id="usbDeviceState">Esperando conexión</small>
+      </div>
+      <div class="usb-live-status"><strong>Lectura USB en vivo · DualShock 4</strong><small id="usbLiveReadout">Sin datos entrantes.</small><small id="usbRangeReadout">Recorrido observado: todavía sin mediciones.</small><button id="usbRangeReset" class="secondary-button usb-reset-button" type="button">Reiniciar medición de recorrido</button></div>
+      <div class="usb-actions">
+        <button id="usbConnectButton" class="primary-button">Conectar mando por USB</button>
+        <button id="usbDisconnectButton" class="secondary-button" hidden>Desconectar</button>
+      </div>
+      <div class="usb-warning"><strong>Protección:</strong> esta herramienta solamente identifica y abre la conexión USB. No envía comandos de calibración, no escribe memoria y no guarda cambios. La calibración real seguirá deshabilitada hasta validar el protocolo y las medidas de recuperación. Requiere computadora con Chrome o Edge actualizado.</div>
+    </section>
+
     <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
   </main>
 
   <script src="script.js"></script>
+  <script src="usb-calibration.js"></script>
 </body>
 </html>

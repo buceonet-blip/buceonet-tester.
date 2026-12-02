@@ -761,3 +761,25 @@ footer span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* BUCEONET · identificación USB Sony, aislada de las pruebas existentes */
+.usb-calibration-panel { margin-top: 20px; }
+.usb-calibration-panel .usb-intro { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.usb-device-status { margin: 14px 0; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #0b141b; }
+.usb-device-status strong, .usb-device-status small { display: block; }
+.usb-device-status strong { font-size: 13px; }
+.usb-device-status small { color: var(--muted); margin-top: 5px; line-height: 1.5; }
+.usb-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.usb-warning { margin-top: 14px; padding: 12px; border: 1px solid #70572a; border-radius: 10px; color: #e8cf9a; font-size: 11px; line-height: 1.55; background: #241d10; }
+.usb-status-ok { color: var(--green) !important; }
+.usb-status-error { color: var(--red) !important; }
+@media(max-width:600px) { .usb-actions button { width: 100%; } }
+
+
+.usb-live-status { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #101b23; }
+.usb-live-status strong, .usb-live-status small { display: block; }
+.usb-live-status strong { font-size: 12px; }
+.usb-live-status small { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.usb-reset-button { margin-top: 10px; padding: 9px 12px; font-size: 10px; }
