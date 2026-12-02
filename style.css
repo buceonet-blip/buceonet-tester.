@@ -775,3 +775,9 @@ footer span {
 .usb-status-ok { color: var(--green) !important; }
 .usb-status-error { color: var(--red) !important; }
 @media(max-width:600px) { .usb-actions button { width: 100%; } }
+
+
+.usb-live-status { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #101b23; }
+.usb-live-status strong, .usb-live-status small { display: block; }
+.usb-live-status strong { font-size: 12px; }
+.usb-live-status small { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
