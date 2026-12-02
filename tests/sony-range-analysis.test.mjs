@@ -126,14 +126,14 @@ test("la cobertura limita el umbral al rango normalizado y no se infla por diago
   assert.ok(result.right.coveragePercent >= 90, JSON.stringify(result.right));
 });
 
-
-test("un recorrido rápido con pocos datos no se declara completo", () => {
+test("dos vueltas con menos de 120 muestras no se declaran completas", () => {
   const analyzer = createRangeAnalyzer();
-  feedTurns(analyzer, 0, Math.PI * 2, 15);
-  feedTurns(analyzer, Math.PI * 2, 0, 15);
+  feedTurns(analyzer, 0, Math.PI * 2, 10);
+  feedTurns(analyzer, Math.PI * 2, 0, 10);
   const result = analyzer.snapshot();
   assert.ok(result.left.coveragePercent >= 90, JSON.stringify(result.left));
   assert.ok(result.left.turns >= 2);
+  assert.ok(result.sampleCount < 120);
   assert.equal(result.left.enoughSamples, false);
   assert.equal(result.left.complete, false);
   assert.equal(result.complete, false);
@@ -154,7 +154,6 @@ test("evalúa cada stick por separado y exige que ambos terminen", () => {
   assert.equal(result.right.complete, false);
   assert.equal(result.complete, false);
 });
-
 
 test("rechaza umbrales de recorrido inválidos en lugar de producir métricas engañosas", () => {
   assert.throws(() => createRangeAnalyzer({ bins: 0 }), /bins/);
