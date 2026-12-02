@@ -56,9 +56,8 @@ jobs:
               raise SystemExit("No se encontró completa la sección de consentimiento Buceonet.")
           consent = original[consent_start:consent_end].rstrip()
 
-          script_start = original.find("<script>\\n(function(){")
-          if script_start < 0:
-              script_start = original.find("<script>\n(function(){")
+          script_body = original.find("(function(){")
+          script_start = original.rfind("<script>", 0, script_body) if script_body >= 0 else -1
           script_end = original.find("</script>", script_start)
           if script_start < 0 or script_end < 0:
               raise SystemExit("No se encontró el script de protección y detección Buceonet.")
@@ -69,9 +68,9 @@ jobs:
           if nav_end < 0 or body_end < 0:
               raise SystemExit("El HTML oficial no contiene los puntos de inserción esperados.")
 
-          html = html[:nav_end + len("</nav>")] + "\\n" + consent + "\\n" + html[nav_end + len("</nav>"):]
+          html = html[:nav_end + len("</nav>")] + "\n" + consent + "\n" + html[nav_end + len("</nav>"):]
           body_end = html.lower().rfind("</body>")
-          html = html[:body_end] + "\\n" + guard_script + "\\n" + html[body_end:]
+          html = html[:body_end] + "\n" + guard_script + "\n" + html[body_end:]
 
           if "buceonet-calibration-accepted" not in html or "calibration_history_restore" not in html:
               raise SystemExit("La validación de la capa Buceonet no pasó.")
@@ -83,7 +82,7 @@ jobs:
           if [ -f /tmp/dualshock-tools/source/LICENSE.txt ]; then
             cp /tmp/dualshock-tools/source/LICENSE.txt calibracion/LICENSE-DUALSHOCK-TOOLS.txt
           fi
-          printf '%s\\n' 'DualShock-Tools' 'Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io' 'Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.' 'Compilación oficial con capa de seguridad Buceonet restaurada.' > calibracion/ORIGEN.txt
+          printf '%s\n' 'DualShock-Tools' 'Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io' 'Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.' 'Compilación oficial con capa de seguridad Buceonet restaurada.' > calibracion/ORIGEN.txt
 
       - name: Verificar personalizaciones antes de guardar
         run: |
