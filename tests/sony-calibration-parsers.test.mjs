@@ -84,3 +84,5 @@ test("ambos parsers rechazan operaciones desconocidas", () => {
   assert.throws(() => parseDs4CalibrationReply(0x91, bytes(0), "saveNvs"), /Operación DS4/);
   assert.throws(() => parseDs5CalibrationReply(0x83, bytes(0), "saveNvs"), /Operación DualSense/);
 });
+
+// Suite de pruebas aisladas: no requiere hardware ni conexión WebHID.
