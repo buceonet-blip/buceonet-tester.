@@ -56,7 +56,8 @@ jobs:
               raise SystemExit("No se encontró completa la sección de consentimiento Buceonet.")
           consent = original[consent_start:consent_end].rstrip()
 
-          script_body = original.find("(function(){")
+          script_marker = original.find("// BUCEONET_GAMEPAD_DETECTION")
+          script_body = original.rfind("(function(){", 0, script_marker) if script_marker >= 0 else -1
           script_start = original.rfind("<script>", 0, script_body) if script_body >= 0 else -1
           script_end = original.find("</script>", script_start)
           if script_start < 0 or script_end < 0:
