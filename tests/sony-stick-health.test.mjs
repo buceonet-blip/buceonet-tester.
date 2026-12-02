@@ -82,3 +82,17 @@ test("reset limpia ambas fases de medición", () => {
   assert.equal(r.left.status, "insufficient");
   assert.equal(r.right.status, "insufficient");
 });
+
+test("solo marca listo cuando el centro estable y el recorrido completo se midieron por separado", () => {
+  const a = createStickHealthAnalyzer({ center: { minSamples: 120 }, range: { minSamples: 120 } });
+  pushMany(a, "pushCenter", 150, sample(0.005, -0.005, -0.005, 0.005));
+  for (let i = 0; i < 600; i++) {
+    const angle = i < 450 ? i * Math.PI / 75 : 6 * Math.PI - (i - 450) * Math.PI / 75;
+    const x = Math.cos(angle) * 0.9, y = Math.sin(angle) * 0.9;
+    assert.equal(a.pushRange(sample(x, y, x, y)), true);
+  }
+  const r = a.snapshot();
+  assert.equal(r.left.status, "ready");
+  assert.equal(r.right.status, "ready");
+  assert.equal(r.complete, true);
+});
