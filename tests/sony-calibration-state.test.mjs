@@ -88,5 +88,5 @@ test("el motor de estados nunca habilita órdenes HID", () => {
 test("rechaza transiciones que podrían confirmar o cerrar una sesión incompleta", () => {
   assert.throws(() => transition(S.CENTER_SAMPLING, E.ACCEPT_CENTER), /Transición no permitida/);
   assert.throws(() => transition(S.SESSION_UNCERTAIN, E.SAVE_CONFIRMED), /Transición no permitida/);
-  assert.throws(() => transition(S.CENTER_REVIEW, E.DISCONNECT), /Transición no permitida/);
+  assert.equal(transition(S.CENTER_REVIEW, E.DISCONNECT), S.DISCONNECTED);
 });
