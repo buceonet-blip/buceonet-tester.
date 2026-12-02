@@ -68,3 +68,10 @@ Se revisó también el flujo de la aplicación Sense Calibrator y los métodos c
 4. Mantener deshabilitada toda escritura HID mientras no existan pruebas automatizadas de protocolo y validación física controlada.
 5. No incorporar código de telemetría, analítica, juego, diagnóstico remoto ni transmisión de identificadores.
 6. El prototipo actual es únicamente una maqueta de interfaz y flujo; no es apto para conectar mandos ni para uso en taller.
+
+
+## Prueba de regresión del bloqueo (2 dic 2026)
+- Se agregó `tests/sony-calibration-safety.test.mjs`, con tres escenarios simulados: DualShock 4 V1, DualShock 4 V2 y DualSense.
+- Cada escenario conecta un dispositivo HID simulado e intenta iniciar el centrado; la prueba exige que `sendFeatureReport` no sea llamado y que la interfaz muestre el mensaje de bloqueo.
+- La prueba está agregada al repositorio, pero todavía no fue ejecutada en un entorno Node del proyecto. No se debe presentar como prueba aprobada hasta ejecutarla.
+- Esta prueba comprueba únicamente el bloqueo preventivo; no valida los protocolos de calibración ni sustituye pruebas físicas.
