@@ -897,4 +897,28 @@
       "Para detectar controles, publicá esta página en HTTPS y usá un navegador compatible.";
   }
 
+
+  // Calibrador original DualShock-Tools, cargado localmente y solo tras aceptar el aviso.
+  const calibrationAccept = $("calibrationAccept");
+  const openCalibration = $("openCalibration");
+  const calibrationFrameWrap = $("calibrationFrameWrap");
+  const calibrationFrame = $("calibrationFrame");
+  if (calibrationAccept && openCalibration) {
+    calibrationAccept.addEventListener("change", () => {
+      openCalibration.disabled = !calibrationAccept.checked;
+    });
+    openCalibration.addEventListener("click", () => {
+      if (!calibrationAccept.checked) return;
+      if (!calibrationFrame.src) {
+        calibrationFrame.src = "calibracion/index.html";
+      }
+      calibrationFrameWrap.hidden = false;
+      openCalibration.textContent = "Calibrador cargado";
+      openCalibration.disabled = true;
+      calibrationAccept.disabled = true;
+      $("calibrationHelp").textContent =
+        "Calibrador original cargado. Conectá por USB únicamente un DualShock 4 o DualSense compatible. Verificá el modelo detectado antes de iniciar cualquier escritura.";
+    });
+  }
+
 })();
