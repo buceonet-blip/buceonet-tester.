@@ -42,8 +42,8 @@
 
   const SAFE_IDLE = new Set([STATES.CONNECTED, STATES.READY_TO_SAVE, STATES.SAVED]);
   const ACTIVE = new Set([
-    STATES.CENTER_STARTING, STATES.CENTER_SAMPLING, STATES.CENTER_REVIEW,
-    STATES.RANGE_STARTING, STATES.RANGE_SAMPLING, STATES.RANGE_REVIEW,
+    STATES.CENTER_STARTING, STATES.CENTER_SAMPLING,
+    STATES.RANGE_STARTING, STATES.RANGE_SAMPLING,
     STATES.SAVING
   ]);
 
@@ -56,6 +56,10 @@
     if (current === STATES.CONNECTED && event === EVENTS.DISCONNECT) return STATES.DISCONNECTED;
     if (current === STATES.SAVED && event === EVENTS.DISCONNECT) return STATES.DISCONNECTED;
     if (current === STATES.READY_TO_SAVE && event === EVENTS.DISCONNECT) return STATES.DISCONNECTED;
+    // En revisión el mando ya confirmó el fin de la sesión; desconectar no
+    // equivale a interrumpir una transacción HID activa.
+    if ((current === STATES.CENTER_REVIEW || current === STATES.RANGE_REVIEW) &&
+        event === EVENTS.DISCONNECT) return STATES.DISCONNECTED;
     if (current === STATES.READY_TO_SAVE && event === EVENTS.DISCARD_CHANGES) return STATES.CONNECTED;
     if (current === STATES.SAVED && event === EVENTS.START_CENTER) return STATES.CENTER_STARTING;
     if (current === STATES.SAVED && event === EVENTS.START_RANGE) return STATES.RANGE_STARTING;
