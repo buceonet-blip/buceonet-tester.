@@ -75,3 +75,16 @@ Se revisó también el flujo de la aplicación Sense Calibrator y los métodos c
 - Cada escenario conecta un dispositivo HID simulado e intenta iniciar el centrado; la prueba exige que `sendFeatureReport` no sea llamado y que la interfaz muestre el mensaje de bloqueo.
 - La prueba está agregada al repositorio, pero todavía no fue ejecutada en un entorno Node del proyecto. No se debe presentar como prueba aprobada hasta ejecutarla.
 - Esta prueba comprueba únicamente el bloqueo preventivo; no valida los protocolos de calibración ni sustituye pruebas físicas.
+
+
+## Tercera revisión: sesiones y recuperación del DualSense
+La lectura directa de `js/ds5.js` de Sense Calibrator revela un riesgo adicional que debe resolverse antes de diseñar la interfaz final:
+
+- `calibEnd()` no es un simple botón de cancelar: confirma/escribe la calibración central en la memoria de trabajo del mando. No debe ejecutarse automáticamente al desconectar ni ante un error.
+- El firmware puede conservar una sesión de calibración abierta si se interrumpe el proceso. El proyecto de referencia trata por separado los casos en que el comando pudo haber llegado al mando y los casos en que falló antes del envío.
+- Un timeout después de enviar un comando no permite asumir que el mando no lo recibió. La conexión debe quedar bloqueada hasta una recuperación segura; no se debe enviar el siguiente comando como si nada hubiera pasado.
+- Cada solicitud y su respuesta deben permanecer dentro de una misma operación exclusiva. Validar solo que llegó un reporte no alcanza: también hay que verificar su identificador, longitud y contenido.
+- La consulta NVS de PS5 usa una transacción 0x80/0x81 y valida la respuesta 0x81 antes de interpretar el estado. El prototipo actual no reproduce todavía todas esas comprobaciones.
+
+### Consecuencia para Buceonet
+El flujo actual de cuatro muestras y botón Finalizar no se puede adaptar con simples retoques. Hay que sustituirlo por una máquina de estados que distinga: desconectado, conectado, calibración iniciada, muestras en curso, resultado pendiente de confirmación, sesión incierta/bloqueada y guardado confirmado. Si la sesión queda incierta, la aplicación debe detenerse y explicar que hace falta reiniciar el mando; nunca intentar cerrar una sesión parcial automáticamente.
