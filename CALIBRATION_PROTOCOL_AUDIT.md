@@ -156,3 +156,42 @@ Próxima comprobación técnica: capturar reportes de entrada reales con el mand
 - El probe de hardware de Sense Calibrator también utiliza esa función de parseo para los reportes de entrada.
 - La coincidencia de código de referencia valida que el formato esperado para DualSense USB está alineado con esa implementación; no confirma por sí sola que todas las revisiones DS4 tengan idéntico comportamiento ni sustituye una captura real.
 - Referencia: https://github.com/martino-vigiani/sense-calibrator/blob/main/js/calib/measure.js
+
+
+## Décima revisión: auditoría del prototipo ejecutable y separación de ramas (2 dic 2026)
+
+Se inspeccionó el código actual de `sony-calibration.js`, `sony-calibration-state.js`, `sony-readonly.js`, la interfaz y las pruebas. Esta revisión confirma que el bloqueo de escritura debe mantenerse.
+
+### Riesgos concretos del prototipo antiguo
+
+- La máquina de estados `sony-calibration-state.js` no está conectada al flujo de `sony-calibration.js`. Por lo tanto, sus protecciones de sesión incierta no protegen todavía las rutinas antiguas.
+- El flujo de centrado sigue usando cuatro muestras manuales en esquinas fijas; no verifica con señales en vivo que cada posición sea estable ni que se haya alcanzado el rango requerido.
+- El recorrido termina por tiempo mínimo de 15 segundos. No exige cobertura angular completa, extremos suficientes ni continuidad de sectores.
+- Si una operación falla después de que el mando pudo recibir un comando, el flujo antiguo no bloquea la sesión como incierta. En algunas rutas permite volver a intentar o continuar; esto no es aceptable para una calibración real.
+- Las consultas de estado NVS no comprueban de forma completa la longitud y estructura de las respuestas antes de leer campos, y no implementan timeouts ni una cola exclusiva de transacciones.
+- La rutina de guardado marca el intento de desbloqueo antes de confirmar que el mando lo aceptó y luego intenta bloquear en `finally`. Si el protocolo estuviera habilitado sin rediseñar este flujo, un error intermedio podría dejar un estado ambiguo.
+- No existe un mecanismo verificado para respaldar y restaurar automáticamente los valores originales de calibración. El aviso al usuario no sustituye esa capacidad.
+- El prototipo antiguo conserva mensajes de interfaz que sugieren que la calibración está disponible, aunque el envío permanece bloqueado. No debe cargarse ni mostrarse como una función operativa.
+
+### Estado de la integración segura
+
+- La página de esta rama carga el módulo de lectura `sony-readonly.js`, el analizador y el observador; no carga `sony-calibration.js`.
+- La pantalla de lectura solo escucha reportes de entrada. No usa `sendFeatureReport`, no consulta NVS y no guarda datos en el mando.
+- El motor de estados es una pieza aislada de lógica y pruebas; aún requiere integración formal y pruebas de cada transición antes de cualquier uso.
+- El bloqueo `CALIBRATION_PROTOCOL_VERIFIED = false` debe permanecer sin cambios. No quitarlo para probar en mandos reales.
+
+### Separación de ramas
+
+La comparación de GitHub después de publicar la corrección del gráfico circular muestra que `feature/calibracion-sony-webhid` está 43 commits adelantada y 1 commit atrasada respecto de `main`. La rama comparte una base anterior a la corrección publicada del gráfico. No fusionar directamente ni desplegar esta rama; cualquier integración futura debe partir de la versión actualizada de `main` y seleccionar únicamente los cambios auditados.
+
+### Próximas tareas obligatorias
+
+1. Mantener publicada únicamente la versión estable del Tester.
+2. Rehacer el motor de calibración alrededor de una cola HID exclusiva, respuestas verificadas, timeout y bloqueo irrecuperable de sesión incierta hasta reinicio físico.
+3. Diseñar y validar por separado los protocolos DS4 V1/V2 y DualSense.
+4. Implementar un asistente guiado basado en mediciones reales de estabilidad, centro, cobertura angular y extremos; no aceptar muestras por simple clic ni por temporizador.
+5. Definir una estrategia verificable de respaldo/restauración antes de habilitar cualquier guardado permanente.
+6. Añadir pruebas simuladas de cada respuesta correcta, respuesta incompleta, respuesta equivocada, respuesta tardía, desconexión en cada etapa y error durante guardado.
+7. Solo después de superar esas pruebas, planificar una prueba física controlada con hardware propio. Hasta entonces, no solicitar al usuario que ejecute la calibración ni que conecte un mando al prototipo antiguo.
+
+**Conclusión:** la lectura USB de solo lectura es el único componente de esta rama que puede seguir evolucionando. La recalibración real y el guardado permanente continúan bloqueados. Agenda APK y BUCEONET – GARANTÍAS quedan fuera de este trabajo.
