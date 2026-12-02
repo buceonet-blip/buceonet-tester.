@@ -740,3 +740,43 @@ footer span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+\n
+/* BUCEONET - recalibración Sony por USB */
+.sony-calibration-panel { margin-top: 20px; }
+.sony-intro, .sony-footnote { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.sony-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.sony-status { margin:14px 0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:11px; line-height:1.5; }
+.sony-status.good { border-color:#8a6b2e; color:#f2d27a; }
+.sony-status.error { border-color:#8a3d4c; color:#ff9aaa; }
+.sony-device-info { margin:12px 0; padding:12px; background:#0b141b; border:1px solid var(--line); border-radius:10px; font-size:11px; line-height:1.7; }
+.sony-warning { margin:16px 0; padding:14px; border:1px solid #8a6b2e; border-radius:12px; background:#2b2111; color:#f2d27a; font-size:11px; line-height:1.55; }
+.sony-warning p { margin:6px 0 0; color:#e6d5ad; }
+.sony-calibration-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.sony-step-card { padding:16px; background:#0b141b; border:1px solid var(--line); border-radius:12px; }
+.sony-step-card h3 { margin:0 0 8px; font-size:13px; }
+.sony-step-card p, .sony-save-row p { color:var(--muted); font-size:10px; line-height:1.55; min-height:48px; }
+.sony-step-card button { margin:5px 5px 0 0; }
+.sony-progress { margin:10px 0; min-height:34px; color:var(--cyan); font-size:11px; line-height:1.5; }
+.sony-save-row { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:15px; padding:15px; border-top:1px solid var(--line); }
+.sony-save-row p { margin:5px 0 0; min-height:0; }
+.sony-footnote { margin-top:12px; }
+@media(max-width:760px) {
+  .sony-calibration-grid { grid-template-columns:1fr; }
+  .sony-save-row { align-items:stretch; flex-direction:column; }
+  .sony-save-row button { width:100%; }
+}
+
+/* Lectura USB Sony: panel de diagnóstico de solo lectura */
+.sony-read-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+.sony-axis-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:12px 0; }
+.sony-axis-grid div { padding:11px; border:1px solid var(--line); border-radius:9px; background:#080f15; }
+.sony-axis-grid small, .sony-axis-grid strong { display:block; }
+.sony-axis-grid small { color:var(--muted); font-size:9px; letter-spacing:1px; }
+.sony-axis-grid strong { color:var(--cyan); font-size:19px; margin-top:5px; font-variant-numeric:tabular-nums; }
+.sony-range-card { grid-column:1/-1; }
+.sony-read-grid .sony-step-card p { min-height:0; }
+.sony-read-grid .sony-progress { min-height:40px; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .sony-read-grid { grid-template-columns:1fr; }
+  .sony-range-card { grid-column:auto; }
+}

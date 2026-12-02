@@ -186,9 +186,58 @@
       <p class="disclaimer">Este tester muestra las señales que el navegador recibe del control. No reemplaza una revisión técnica del hardware y no puede confirmar por sí solo el estado de componentes internos.</p>
     </section>
 
+
+    <section id="sonyCalibration" class="panel sony-calibration-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DIAGNÓSTICO USB · SOLO LECTURA</span>
+          <h2>Medición de analógicos Sony</h2>
+        </div>
+        <span class="small-tag">PS4 / PS5</span>
+      </div>
+      <p class="sony-intro">Conectá un DualShock 4 o DualSense por cable USB de datos a una computadora con Chrome o Edge. Esta etapa solamente lee las señales del mando: no calibra, no guarda y no cambia ningún ajuste interno.</p>
+      <div class="sony-actions">
+        <button id="sonyReadConnect" class="primary-button">Conectar y leer por USB</button>
+        <button id="sonyReadDisconnect" class="secondary-button" disabled>Desconectar</button>
+      </div>
+      <div id="sonyReadStatus" class="sony-status" role="status" aria-live="polite">Esperando conexión USB.</div>
+      <div id="sonyReadDevice" class="sony-device-info" hidden></div>
+      <div id="sonyReadLive" class="sony-read-grid" hidden>
+        <article class="sony-step-card">
+          <h3>Señales en vivo</h3>
+          <div class="sony-axis-grid">
+            <div><small>IZQUIERDO X</small><strong id="sonyLX">—</strong></div>
+            <div><small>IZQUIERDO Y</small><strong id="sonyLY">—</strong></div>
+            <div><small>DERECHO X</small><strong id="sonyRX">—</strong></div>
+            <div><small>DERECHO Y</small><strong id="sonyRY">—</strong></div>
+          </div>
+          <p class="sony-progress">Reportes válidos recibidos: <strong id="sonyReportCount">0</strong></p>
+        </article>
+        <article class="sony-step-card">
+          <h3>Medición de reposo</h3>
+          <p>Soltá ambos sticks y mantenelos quietos. Se medirán durante cinco segundos.</p>
+          <button id="sonyRestStart" class="secondary-button" disabled>Medir reposo (5 segundos)</button>
+          <div id="sonyRestResult" class="sony-progress">Todavía no hay medición.</div>
+        </article>
+        <article class="sony-step-card sony-range-card">
+          <h3>Recorrido de los analógicos</h3>
+          <p>Iniciá la lectura y girá cada stick lentamente por todo el borde. Finalizá cuando hayas completado varias vueltas.</p>
+          <div class="sony-actions">
+            <button id="sonyRangeReadStart" class="secondary-button" disabled>Iniciar lectura</button>
+            <button id="sonyRangeReadFinish" class="secondary-button" disabled>Finalizar y ver resultado</button>
+          </div>
+          <div id="sonyRangeResult" class="sony-progress">Recorrido pendiente.</div>
+        </article>
+      </div>
+      <p class="sony-footnote">Importante: esta pantalla no realiza recalibración real ni escritura permanente. Xbox y Nintendo mantienen sus pruebas visuales habituales. WebHID requiere computadora; no funciona desde Chrome en Android.</p>
+    </section>
+
     <footer>BUCEONET VIDEOJUEGOS <span>·</span> Diagnóstico inicial de controles</footer>
   </main>
 
   <script src="script.js"></script>
+  <script src="sony-calibration-analysis.js"></script>
+  <script src="sony-usb-observer.js"></script>
+  <script src="sony-readonly.js"></script>
 </body>
 </html>

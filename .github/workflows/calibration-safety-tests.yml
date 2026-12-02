@@ -1,0 +1,35 @@
+name: Calibration safety tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "sony-calibration-state.js"
+      - "script.js"
+      - "tests/**"
+      - ".github/workflows/calibration-safety-tests.yml"
+  push:
+    branches: ["feature/calibracion-sony-webhid"]
+    paths:
+      - "sony-calibration-state.js"
+      - "script.js"
+      - "tests/**"
+      - ".github/workflows/calibration-safety-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobar sintaxis del Tester
+        run: node --check script.js
+      - name: Ejecutar pruebas de seguridad
+        run: node --test tests/*.test.mjs
