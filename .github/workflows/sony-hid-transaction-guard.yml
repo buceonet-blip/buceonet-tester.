@@ -6,8 +6,10 @@ on:
     paths:
       - "sony-hid-transaction-guard.js"
       - "sony-calibration-parsers.js"
+      - "sony-range-analysis.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
       - "tests/sony-calibration-parsers.test.mjs"
+      - "tests/sony-range-analysis.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
   push:
     branches: ["feature/**"]
@@ -32,4 +34,4 @@ jobs:
         with:
           node-version: 22
       - name: Ejecutar pruebas del coordinador HID
-        run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs
+        run: node --test tests/sony-hid-transaction-guard.test.mjs tests/sony-calibration-parsers.test.mjs tests/sony-range-analysis.test.mjs
