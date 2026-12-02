@@ -898,68 +898,7 @@
   }
 
 
-  // Calibrador original DualShock-Tools: aceptación, carga y activación en dos pasos.
-  const calibrationAccept = $("calibrationAccept");
-  const openCalibration = $("openCalibration");
-  const exitCalibration = $("exitCalibration");
-  const calibrationFrameWrap = $("calibrationFrameWrap");
-  const calibrationFrame = $("calibrationFrame");
-  const calibrationGate = $("calibrationGate");
-  let calibrationLoaded = false;
-  let calibrationActive = false;
+  // La GUI original se carga directamente en el iframe local.
 
-  if (calibrationAccept && openCalibration && calibrationFrame) {
-    calibrationAccept.addEventListener("change", () => {
-      openCalibration.disabled = !calibrationAccept.checked;
-    });
-
-    calibrationFrame.addEventListener("load", () => {
-      calibrationLoaded = true;
-      openCalibration.textContent = "Calibrar";
-      openCalibration.disabled = false;
-      $("calibrationHelp").textContent =
-        "Calibrador cargado. Revisá que el mando sea compatible y presioná «Calibrar» para habilitar sus controles.";
-    });
-
-    openCalibration.addEventListener("click", () => {
-      if (!calibrationAccept.checked) return;
-
-      // Primer paso: cargar el calibrador, todavía bloqueado por una pantalla de confirmación.
-      if (!calibrationFrame.src) {
-        openCalibration.disabled = true;
-        openCalibration.textContent = "Cargando calibrador…";
-        try { localStorage.setItem("force_lang", "es_es"); } catch (_) {}
-        calibrationFrame.src = "calibracion/index.html";
-        calibrationFrameWrap.hidden = false;
-        return;
-      }
-
-      // Segundo paso: habilitar el uso del calibrador y ocultar el Tester.
-      if (calibrationLoaded && !calibrationActive) {
-        calibrationActive = true;
-        calibrationGate.hidden = true;
-        document.body.classList.add("calibration-active");
-        if (exitCalibration) exitCalibration.hidden = false;
-        openCalibration.textContent = "Calibración activa";
-        openCalibration.disabled = true;
-        calibrationAccept.disabled = true;
-        $("calibrationHelp").textContent =
-          "Modo calibración activo. Conectá por USB un DualShock 4 o DualSense compatible y seguí las indicaciones del calibrador.";
-      }
-    });
-
-    if (exitCalibration) {
-      exitCalibration.addEventListener("click", () => {
-        calibrationActive = false;
-        document.body.classList.remove("calibration-active");
-        calibrationGate.hidden = false;
-        exitCalibration.hidden = true;
-        openCalibration.textContent = "Calibrar";
-        openCalibration.disabled = false;
-        $("calibrationHelp").textContent =
-          "El calibrador sigue cargado. Presioná «Calibrar» cuando quieras volver a utilizarlo.";
-      });
-    }
-  }
 
 })();
