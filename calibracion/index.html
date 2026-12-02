@@ -57,6 +57,16 @@
    status.textContent='Conectá el joystick por USB y presioná cualquier botón para detectarlo.';
    button.parentNode.insertBefore(status,button);
    let lastLabel='';
+   let parentGamepadLabel='';
+   // El documento principal comparte solo el estado de detección Gamepad API.
+   // La conexión WebHID y sus permisos siguen siendo independientes.
+   window.addEventListener('message',function(event){
+    if(event.origin!==window.location.origin||event.source!==window.parent)return;
+    const data=event.data;
+    if(!data||data.source!=='buceonet-tester'||data.type!=='gamepad-status')return;
+    parentGamepadLabel=data.connected?('Detectado por Buceonet Tester: '+String(data.id||'control')):'';
+    update();
+   });
    function update(){
     let detected=null;
     try{
@@ -69,14 +79,15 @@
       }
      }
     }catch(_){}
-    const label=detected?('Mando detectado: '+detected.id):'Conectá el joystick por USB y presioná cualquier botón para detectarlo.';
+    const label=detected?('Mando detectado: '+detected.id):(parentGamepadLabel||'Conectá el joystick por USB y presioná cualquier botón para detectarlo.');
     if(label!==lastLabel){
      status.textContent=label;
      lastLabel=label;
      const connectLabel=button.querySelector('.ds-i18n');
      if(connectLabel)connectLabel.textContent=detected?'Conectar mando detectado':'Conectar';
-     button.classList.toggle('btn-success',!!detected);
-     button.classList.toggle('btn-outline-primary',!detected);
+     const isDetected=Boolean(detected||parentGamepadLabel);
+     button.classList.toggle('btn-success',isDetected);
+     button.classList.toggle('btn-outline-primary',!isDetected);
     }
     window.requestAnimationFrame(update);
    }
