@@ -154,3 +154,23 @@ test("evalúa cada stick por separado y exige que ambos terminen", () => {
   assert.equal(result.right.complete, false);
   assert.equal(result.complete, false);
 });
+
+
+test("rechaza umbrales de recorrido inválidos en lugar de producir métricas engañosas", () => {
+  assert.throws(() => createRangeAnalyzer({ bins: 0 }), /bins/);
+  assert.throws(() => createRangeAnalyzer({ minCoverage: 1.5 }), /minCoverage/);
+  assert.throws(() => createRangeAnalyzer({ okRadius: -0.1 }), /okRadius/);
+  assert.throws(() => createRangeAnalyzer({ minSamples: 0 }), /minSamples/);
+  assert.throws(() => createRangeAnalyzer({ hysteresis: Math.PI }), /hysteresis/);
+  assert.throws(() => createRangeAnalyzer({ fillMaxStep: 0 }), /fillMaxStep/);
+});
+
+test("acepta límites válidos y conserva el análisis del recorrido", () => {
+  const analyzer = createRangeAnalyzer({
+    bins: 72, minCoverage: 1, minExtent: 0, okRadius: 0,
+    relativeThreshold: 1, directionFraction: 1, trackRadius: 0,
+    minTurns: 0, minReverseTurns: 0, minSamples: 1,
+    hysteresis: 0.01, maxStep: Math.PI, fillMaxStep: Math.PI
+  });
+  assert.equal(analyzer.snapshot().sampleCount, 0);
+});
