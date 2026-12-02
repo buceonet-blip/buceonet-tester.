@@ -126,3 +126,14 @@ Próxima comprobación técnica: capturar reportes de entrada reales con el mand
 - Se añadieron cuatro pruebas con un dispositivo simulado: recepción válida, filtrado, rechazo de dispositivo cerrado y detención segura.
 - GitHub Actions ejecutó las 22 pruebas combinadas: 22 aprobadas, 0 fallidas (ejecución 46931061069).
 - El observador todavía no está conectado a la pantalla de Tester ni probado con un mando físico. No significa que la calibración real esté lista.
+
+## Séptima revisión: integración visual de lectura USB (2 dic 2026)
+
+- La sección experimental de recalibración fue reemplazada en esta rama por una pantalla de diagnóstico USB de solo lectura.
+- La interfaz permite conectar por WebHID, visualizar los cuatro ejes, contar reportes, medir cinco segundos de reposo y analizar cobertura del recorrido de ambos sticks.
+- Se dejó de cargar `sony-calibration.js` desde la página. El módulo experimental antiguo permanece en la rama como material de auditoría, pero no está conectado a la interfaz.
+- La pantalla utiliza `sony-calibration-analysis.js` y `sony-usb-observer.js`; no contiene operaciones de escritura HID, comandos NVS ni guardado permanente.
+- Se añadieron cuatro pruebas de integración estática para verificar que la interfaz no carga el calibrador antiguo, no contiene comandos de escritura, tiene sintaxis válida y declara explícitamente que es solo lectura.
+- GitHub Actions ejecutó las 26 pruebas combinadas: 26 aprobadas, 0 fallidas (ejecución 46931360157).
+- La ejecución simulada no demuestra compatibilidad con reportes de mandos físicos. La página todavía no se ha probado con un DualShock 4 o DualSense real.
+- La sección está en la rama de trabajo y no está publicada. Antes de usarla en taller debe probarse la lectura en computadora con un mando real y confirmar que los ejes interpretados coinciden con las lecturas conocidas.
