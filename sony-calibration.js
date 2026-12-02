@@ -316,7 +316,8 @@
       }
     });
   }
-\n  $("sonyConnect").addEventListener("click", connect);
+
+  $("sonyConnect").addEventListener("click", connect);
   $("sonyDisconnect").addEventListener("click", disconnect);
   $("sonyCenterStart").addEventListener("click", startCenter);
   $("sonyCenterSample").addEventListener("click", takeCenterSample);
