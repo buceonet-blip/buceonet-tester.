@@ -137,3 +137,13 @@ Próxima comprobación técnica: capturar reportes de entrada reales con el mand
 - GitHub Actions ejecutó las 26 pruebas combinadas: 26 aprobadas, 0 fallidas (ejecución 46931360157).
 - La ejecución simulada no demuestra compatibilidad con reportes de mandos físicos. La página todavía no se ha probado con un DualShock 4 o DualSense real.
 - La sección está en la rama de trabajo y no está publicada. Antes de usarla en taller debe probarse la lectura en computadora con un mando real y confirmar que los ejes interpretados coinciden con las lecturas conocidas.
+
+## Octava revisión: pruebas de integración WebHID simulada (2 dic 2026)
+
+- Se añadieron pruebas de ejecución de la pantalla con navegador y dispositivo HID simulados.
+- Se comprobó el flujo de solicitud de permiso/conexión, recepción de reportes de entrada, actualización de los cuatro ejes y contador.
+- Se comprobó la desconexión manual y la desconexión física: se detiene el observador, se retiran los listeners y se cierra el dispositivo en el caso manual.
+- Se verificó que el dispositivo simulado no necesita ni utiliza métodos de escritura o lectura de Feature Reports; la pantalla solo consume eventos de entrada.
+- La primera ejecución de esta nueva batería falló por una diferencia entre el objeto `window` y `globalThis` en el simulador de pruebas, no por una orden enviada al mando. Se corrigió el entorno simulado y se repitió el workflow.
+- GitHub Actions ejecutó las 29 pruebas combinadas: 29 aprobadas, 0 fallidas (ejecución 46931924820).
+- Estas pruebas ejercitan la lógica de la interfaz y eventos simulados; no sustituyen una prueba física ni confirman el formato de los reportes de cada revisión de mando.
