@@ -813,8 +813,7 @@ body.calibration-active .container { padding-top: 20px; }
 body.calibration-active .calibration-panel { margin-top: 0; }
 body.calibration-active .topbar .status-pill { display: none; }
 
-/* Modo Buceonet GUI: la interfaz original es la pantalla principal. */
-.connect-panel, #tester, .report-panel, .hero { display:none !important; }
+/* Modo PC Buceonet: mantener disponibles el Tester y la GUI integrada. */
 .calibration-direct-frame{display:block;width:100%;min-height:calc(100vh - 180px);border:0;border-radius:12px;background:#171b20;}
 .calibration-panel{width:100%;max-width:100%;}
 .calibration-panel .section-heading{margin-bottom:10px;}
