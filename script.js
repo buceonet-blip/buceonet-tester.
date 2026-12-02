@@ -910,6 +910,7 @@
     openCalibration.addEventListener("click", () => {
       if (!calibrationAccept.checked) return;
       if (!calibrationFrame.src) {
+        try { localStorage.setItem("force_lang", "es_es"); } catch (_) {}
         calibrationFrame.src = "calibracion/index.html";
       }
       calibrationFrameWrap.hidden = false;
