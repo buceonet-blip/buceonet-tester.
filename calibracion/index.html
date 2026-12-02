@@ -24,6 +24,48 @@
   }
   consent.addEventListener('change',apply);apply();
   new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
+  // BUCEONET_GAMEPAD_DETECTION: detectar mandos con Gamepad API sin reemplazar WebHID.
+  function setupGamepadDetection(){
+   const button=document.getElementById('btnconnect');
+   const bar=document.getElementById('offlinebar');
+   if(!button||!bar||bar.dataset.gamepadBound==='1')return;
+   bar.dataset.gamepadBound='1';
+   const status=document.createElement('div');
+   status.id='buceonet-gamepad-status';
+   status.className='small text-body-secondary mb-2';
+   status.setAttribute('role','status');
+   status.textContent='Conectá el joystick por USB y presioná cualquier botón para detectarlo.';
+   button.parentNode.insertBefore(status,button);
+   let lastLabel='';
+   function update(){
+    let detected=null;
+    try{
+     const pads=navigator.getGamepads?navigator.getGamepads():[];
+     for(const pad of pads){
+      if(!pad||!pad.connected)continue;
+      const id=String(pad.id||'');
+      if(/sony|dualshock|dualsense|wireless controller|054c/i.test(id)){
+       detected=pad;break;
+      }
+     }
+    }catch(_){}
+    const label=detected?('Mando detectado: '+detected.id):'Conectá el joystick por USB y presioná cualquier botón para detectarlo.';
+    if(label!==lastLabel){
+     status.textContent=label;
+     lastLabel=label;
+     const connectLabel=button.querySelector('.ds-i18n');
+     if(connectLabel)connectLabel.textContent=detected?'Conectar mando detectado':'Conectar';
+     button.classList.toggle('btn-success',!!detected);
+     button.classList.toggle('btn-outline-primary',!detected);
+    }
+    window.requestAnimationFrame(update);
+   }
+   window.addEventListener('gamepadconnected',update);
+   window.addEventListener('gamepaddisconnected',update);
+   if('getGamepads' in navigator)window.requestAnimationFrame(update);
+   else status.textContent='La detección de mandos no está disponible en este navegador. Podés usar Conectar.';
+  }
+  setupGamepadDetection();
   // BUCEONET_AUTO_CONNECT_AUTHORIZED: conectar sin selector si hay un único mando compatible previamente autorizado.
   window.addEventListener('load',async function(){
    try{
