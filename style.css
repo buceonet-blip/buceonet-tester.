@@ -783,3 +783,32 @@ footer span {
   .calibration-frame-wrap iframe { height: 82vh; min-height: 650px; }
   .calibration-panel { padding: 17px; }
 }
+
+
+/* Modo guiado: el calibrador se carga bloqueado y se activa con una segunda confirmación. */
+.calibration-frame-wrap { position: relative; }
+.calibration-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #fff1d0;
+  background: rgba(5, 9, 13, .96);
+}
+.calibration-gate strong { color: #f4d889; font-size: 20px; }
+.calibration-gate span { max-width: 420px; font-size: 13px; line-height: 1.6; }
+#exitCalibration { margin-left: 8px; }
+body.calibration-active .hero,
+body.calibration-active .connect-panel,
+body.calibration-active #tester,
+body.calibration-active .report-panel,
+body.calibration-active footer { display: none !important; }
+body.calibration-active .container { padding-top: 20px; }
+body.calibration-active .calibration-panel { margin-top: 0; }
+body.calibration-active .topbar .status-pill { display: none; }
