@@ -13,6 +13,7 @@
     trackRadius: 0.5,
     minTurns: 2,
     minReverseTurns: 0.5,
+    minSamples: 120,
     hysteresis: Math.PI / 6,
     maxStep: 3 * Math.PI / 4,
     fillMaxStep: Math.PI / 6
@@ -42,7 +43,8 @@
       extreme: null,
       positiveTravel: 0,
       negativeTravel: 0,
-      reversals: 0
+      reversals: 0,
+      sampleCount: 0
     };
   }
 
@@ -121,6 +123,7 @@
       }
     }
     state.last = { angle, radius };
+    state.sampleCount += 1;
     trackTurns(state, angle, radius);
     return true;
   }
@@ -168,8 +171,10 @@
       directionReversals: state.reversals,
       reversed,
       enoughTurns,
+      enoughSamples: state.sampleCount >= p.minSamples,
       complete: moved && missingDirections.length === 0 &&
-        coveragePercent / 100 >= p.minCoverage && enoughTurns && reversed
+        coveragePercent / 100 >= p.minCoverage && enoughTurns && reversed &&
+        state.sampleCount >= p.minSamples
     };
   }
 
@@ -177,6 +182,7 @@
     const left = createStickRange(options);
     const right = createStickRange(options);
     let sampleCount = 0;
+    const minSamples = left.options.minSamples;
     return Object.freeze({
       push(sample) {
         if (!sample || !AXES.every(key => Number.isFinite(sample[key]))) return false;
@@ -190,7 +196,7 @@
           sampleCount,
           left: stickStatus(left),
           right: stickStatus(right),
-          complete: stickStatus(left).complete && stickStatus(right).complete
+          complete: sampleCount >= minSamples && stickStatus(left).complete && stickStatus(right).complete
         };
       }
     });
