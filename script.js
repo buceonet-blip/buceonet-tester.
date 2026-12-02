@@ -225,10 +225,22 @@
     updateCounter();
   }
 
+  function notifyCalibrationFrame(connected, gamepad) {
+    const frame = $("calibrationFrame");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({
+      source: "buceonet-tester",
+      type: "gamepad-status",
+      connected: Boolean(connected),
+      id: connected && gamepad ? String(gamepad.id || "Control detectado") : ""
+    }, location.origin);
+  }
+
   function setConnected(gamepad) {
     if (!gamepad) return;
 
     activeIndex = gamepad.index;
+    notifyCalibrationFrame(true, gamepad);
     currentProfile = getProfile(gamepad.id);
 
     status.textContent = "Control conectado";
@@ -262,6 +274,8 @@
   }
 
   function disconnect() {
+    const hadController = activeIndex !== null;
+    if (hadController) notifyCalibrationFrame(false, null);
     activeIndex = null;
 
     if (animationId !== null) {
