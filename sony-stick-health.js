@@ -12,24 +12,36 @@
     return { center, range };
   }
 
+  function validSample(sample) {
+    return !!sample && ["lx", "ly", "rx", "ry"].every(key =>
+      Number.isFinite(sample[key]) && sample[key] >= -1 && sample[key] <= 1);
+  }
+
   function createStickHealthAnalyzer(options) {
     const settings = options || {};
     const { center, range } = dependencies();
     let centerAnalyzer;
     let rangeAnalyzer;
+    let centerSampleCount = 0;
+    let rangeSampleCount = 0;
 
     function createPair() {
       centerAnalyzer = center.createCenterAnalyzer(settings.center);
       rangeAnalyzer = range.createRangeAnalyzer(settings.range);
+      centerSampleCount = 0;
+      rangeSampleCount = 0;
     }
     createPair();
 
     return Object.freeze({
-      push(sample) {
-        const accepted = centerAnalyzer.push(sample);
-        if (!accepted) return false;
-        const rangeAccepted = rangeAnalyzer.push(sample);
-        if (!rangeAccepted) throw new Error("Los analizadores discrepan sobre la validez de la muestra");
+      pushCenter(sample) {
+        if (!validSample(sample) || !centerAnalyzer.push(sample)) return false;
+        centerSampleCount += 1;
+        return true;
+      },
+      pushRange(sample) {
+        if (!validSample(sample) || !rangeAnalyzer.push(sample)) return false;
+        rangeSampleCount += 1;
         return true;
       },
       snapshot() {
@@ -49,10 +61,11 @@
         const left = combine(centerResult.left, rangeResult.left);
         const right = combine(centerResult.right, rangeResult.right);
         return {
-          sampleCount: Math.min(centerResult.sampleCount, rangeResult.sampleCount),
+          centerSampleCount,
+          rangeSampleCount,
           left, right,
           complete: left.complete && right.complete,
-          note: "Evaluación orientativa de señales; no calibra ni confirma especificaciones oficiales de Sony."
+          note: "Evaluación orientativa: el centro y el recorrido se capturan en fases separadas. No calibra ni certifica especificaciones oficiales de Sony."
         };
       },
       reset() {
