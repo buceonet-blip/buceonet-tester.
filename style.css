@@ -781,3 +781,5 @@ footer span {
 .usb-live-status strong, .usb-live-status small { display: block; }
 .usb-live-status strong { font-size: 12px; }
 .usb-live-status small { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.usb-reset-button { margin-top: 10px; padding: 9px 12px; font-size: 10px; }
