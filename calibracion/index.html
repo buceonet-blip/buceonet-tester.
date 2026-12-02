@@ -17,7 +17,7 @@
   document.addEventListener('click',function(event){
    const button=event.target.closest&&event.target.closest('button[onclick]');
    if(!button||consent.checked)return;
-   const action=(button.getAttribute('onclick')||'').replace(/\\s+/g,'');
+   const action=(button.getAttribute('onclick')||'').replace(/\s+/g,'');
    if(safeActions.includes(action))return;
    event.preventDefault();
    event.stopImmediatePropagation();
@@ -26,10 +26,9 @@
   },true);
   // Bloquear todas las acciones que puedan modificar el mando, no solo los botones principales.
   // Se mantienen disponibles la conexión, desconexión y las consultas de solo lectura.
-  const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
   function getButtons(){
    return [...document.querySelectorAll('button[onclick]')].filter(b=>{
-    const action=(b.getAttribute('onclick')||'').replace(/\\s+/g,'');
+    const action=(b.getAttribute('onclick')||'').replace(/\s+/g,'');
     return !safeActions.includes(action);
    });
   }
