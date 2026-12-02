@@ -1,0 +1,63 @@
+name: Preparar DualShock-Tools para Buceonet
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/integrar-dualshock-tools
+    paths-ignore:
+      - calibracion/**
+
+permissions:
+  contents: write
+
+jobs:
+  build-dualshock-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar Buceonet Tester
+        uses: actions/checkout@v4
+        with:
+          ref: feature/integrar-dualshock-tools
+          fetch-depth: 1
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Descargar código oficial DualShock-Tools
+        run: |
+          curl -L --fail --retry 3 https://github.com/dualshock-tools/dualshock-tools.github.io/archive/refs/heads/main.zip -o /tmp/dualshock-tools.zip
+          mkdir -p /tmp/dualshock-tools
+          unzip -q /tmp/dualshock-tools.zip -d /tmp/dualshock-tools
+          mv /tmp/dualshock-tools/dualshock-tools.github.io-main /tmp/dualshock-tools/source
+
+      - name: Compilar versión oficial
+        working-directory: /tmp/dualshock-tools/source
+        run: |
+          npm ci
+          npm run build:prod
+
+      - name: Publicar archivos compilados dentro de Buceonet
+        run: |
+          test -d /tmp/dualshock-tools/source/dist
+          rm -rf calibracion
+          mkdir -p calibracion
+          cp -a /tmp/dualshock-tools/source/dist/. calibracion/
+          if [ -f /tmp/dualshock-tools/source/LICENSE.txt ]; then
+            cp /tmp/dualshock-tools/source/LICENSE.txt calibracion/LICENSE-DUALSHOCK-TOOLS.txt
+          fi
+          printf '%s\n' 'DualShock-Tools' 'Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io' 'Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.' 'Compilación generada desde el repositorio oficial.' > calibracion/ORIGEN.txt
+
+      - name: Guardar compilación en la rama de pruebas
+        run: |
+          if [ -n "$(git status --porcelain calibracion)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add calibracion
+            git commit -m "Preparar compilación oficial de DualShock-Tools"
+            git push origin HEAD:feature/integrar-dualshock-tools
+          else
+            echo "La compilación no produjo cambios."
+          fi
