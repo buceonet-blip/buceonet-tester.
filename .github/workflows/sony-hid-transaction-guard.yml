@@ -8,11 +8,11 @@ on:
       - "sony-hid-transaction-guard.js"
       - "sony-calibration-parsers.js"
       - "sony-range-analysis.js"
-      - "sony-center-analysis.js"
+      - "sony-center-analysis.js"\n      - "sony-stick-health.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
       - "tests/sony-calibration-parsers.test.mjs"
       - "tests/sony-range-analysis.test.mjs"
-      - "tests/sony-center-analysis.test.mjs"
+      - "tests/sony-center-analysis.test.mjs"\n      - "tests/sony-stick-health.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
   push:
     branches: ["feature/**"]
