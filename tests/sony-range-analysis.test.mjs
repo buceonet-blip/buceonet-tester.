@@ -129,8 +129,8 @@ test("la cobertura limita el umbral al rango normalizado y no se infla por diago
 
 test("un recorrido rápido con pocos datos no se declara completo", () => {
   const analyzer = createRangeAnalyzer();
-  feedTurns(analyzer, 0, Math.PI * 2);
-  feedTurns(analyzer, Math.PI * 2, 0);
+  feedTurns(analyzer, 0, Math.PI * 2, 15);
+  feedTurns(analyzer, Math.PI * 2, 0, 15);
   const result = analyzer.snapshot();
   assert.ok(result.left.coveragePercent >= 90, JSON.stringify(result.left));
   assert.ok(result.left.turns >= 2);
