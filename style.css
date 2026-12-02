@@ -51,13 +51,10 @@ body {
 .brand-mark {
   width: 39px;
   height: 39px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #a8792a, #f4d889);
-  color: #061015;
-  font-size: 25px;
-  font-weight: 900;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+  flex: 0 0 39px;
 }
 
 .brand strong {
