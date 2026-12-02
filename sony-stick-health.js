@@ -15,8 +15,14 @@
   function createStickHealthAnalyzer(options) {
     const settings = options || {};
     const { center, range } = dependencies();
-    const centerAnalyzer = center.createCenterAnalyzer(settings.center);
-    const rangeAnalyzer = range.createRangeAnalyzer(settings.range);
+    let centerAnalyzer;
+    let rangeAnalyzer;
+
+    function createPair() {
+      centerAnalyzer = center.createCenterAnalyzer(settings.center);
+      rangeAnalyzer = range.createRangeAnalyzer(settings.range);
+    }
+    createPair();
 
     return Object.freeze({
       push(sample) {
@@ -50,7 +56,7 @@
         };
       },
       reset() {
-        centerAnalyzer.reset();
+        createPair();
       }
     });
   }
