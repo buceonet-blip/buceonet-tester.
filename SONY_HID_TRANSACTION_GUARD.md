@@ -29,7 +29,7 @@ El workflow `.github/workflows/sony-hid-transaction-guard.yml` ejecuta las prueb
 
 
 ## Evaluador conjunto de estado de sticks (solo análisis)
-- `sony-stick-health.js` combina centro y recorrido sin abrir dispositivos ni transmitir datos.
+- `sony-stick-health.js` combina centro y recorrido sin abrir dispositivos ni transmitir datos. La captura del centro (`pushCenter`) y la del recorrido (`pushRange`) son fases separadas: no se mezclan muestras de movimiento con la medición de reposo.
 - Clasifica cada stick por separado: `insufficient`, `noisy`, `displaced`, `range_incomplete` o `ready`.
 - `ready` significa únicamente que las métricas configuradas de centro y recorrido superaron sus umbrales orientativos; no significa que el mando esté calibrado ni que cumpla especificaciones oficiales.
 - Los umbrales son configurables y no se presentan como valores oficiales de Sony.
