@@ -26,3 +26,13 @@ Proporcionar una capa genérica para serializar operaciones de solicitud/respues
 El workflow `.github/workflows/sony-hid-transaction-guard.yml` ejecuta las pruebas aisladas con Node 22. Se prueban serialización, respuestas incorrectas, timeout durante envío y recepción, presupuesto de tiempo total, respuestas tardías, errores de envío, excepciones del validador y recuperación explícita.
 
 **Prohibición vigente:** no integrar este módulo con el transporte WebHID ni habilitar escrituras mientras no se complete la auditoría separada de DualShock 4 V1/V2 y DualSense y exista un plan de recuperación probado.
+
+
+## Evaluador conjunto de estado de sticks (solo análisis)
+- `sony-stick-health.js` combina centro y recorrido sin abrir dispositivos ni transmitir datos.
+- Clasifica cada stick por separado: `insufficient`, `noisy`, `displaced`, `range_incomplete` o `ready`.
+- `ready` significa únicamente que las métricas configuradas de centro y recorrido superaron sus umbrales orientativos; no significa que el mando esté calibrado ni que cumpla especificaciones oficiales.
+- Los umbrales son configurables y no se presentan como valores oficiales de Sony.
+- `reset()` limpia ambas mediciones.
+- Pruebas sintéticas en `tests/sony-stick-health.test.mjs`; el workflow Node 22 ejecuta también esta suite.
+- Sigue sin integración en la interfaz ni conexión con escrituras WebHID.
