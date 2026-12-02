@@ -51,3 +51,61 @@ No se incluye en la primera etapa. No mostrarlo como compatible ni enviarle coma
 ## Decisión actual
 
 No se implementan todavía adaptadores específicos ni se habilita `sendFeatureReport`. El guard de transacciones recién probado es una pieza genérica aislada. La siguiente etapa debe ser documentar y verificar las tramas exactas de cada familia, sin mandar órdenes al mando.
+
+
+## Tramas cotejadas en código fuente (solo documentación; no ejecutables)
+
+### DualShock 4 V1/V2 — secuencia común encontrada
+
+Fuente primaria de referencia: `dualshock-tools/dualshock-tools.github.io/js/controllers/ds4-controller.js`; contraste adicional: `dualshock-tools/ds4-tools/ds4-calibration-tool.py`.
+
+| Operación | Feature report de salida | Datos después del ID | Respuestas esperadas |
+|---|---:|---|---|
+| Iniciar centrado | 0x90 | [1, 1, 1] | 0x91 = 0x91010101 y 0x92 = 0x920101FF |
+| Tomar muestra de centro | 0x90 | [3, 1, 1] | 0x91 = 0x91010101 y 0x92 = 0x920101FF |
+| Finalizar centrado | 0x90 | [2, 1, 1] | 0x91 = 0x91010102 y 0x92 = 0x92010101 |
+| Iniciar recorrido | 0x90 | [1, 1, 2] | 0x91 = 0x91010201 y 0x92 = 0x920102FF |
+| Finalizar recorrido | 0x90 | [2, 1, 2] | 0x91 = 0x91010202 y 0x92 = 0x92010201 |
+
+La implementación consultada espera aproximadamente 200 ms antes de leer las dos respuestas. El script Python independiente usa el mismo ID 0x90 y los mismos bytes de operación para centro, pero consulta estados 0x91/0x92 antes y después de muestrear. No basta con verificar que llegó cualquier respuesta: ambas palabras deben coincidir exactamente y tener longitud válida.
+
+**Limitación importante:** las fuentes consultadas agrupan DS4 V1 y V2 bajo VID/PID distintos, pero no demuestran experimentalmente que todas las revisiones de placa y firmware respondan igual. Mantener dos perfiles identificados y exigir pruebas independientes antes de habilitar el protocolo en cualquiera.
+
+### DualSense estándar — secuencia cotejada
+
+Fuente primaria de referencia: `dualshock-tools/dualshock-tools.github.io/js/controllers/ds5-controller.js`; contraste con `martino-vigiani/sense-calibrator/js/ds5.js` y `dualshock-tools/ds4-tools/ds5-calibration-tool.py`.
+
+| Operación | Feature report de salida | Datos después del ID | Respuesta esperada |
+|---|---:|---|---|
+| Iniciar centrado | 0x82 | [1, 1, 1] | 0x83 = 0x83010101 |
+| Tomar muestra de centro | 0x82 | [3, 1, 1] | 0x83 = 0x83010101 |
+| Finalizar centrado | 0x82 | [2, 1, 1] | 0x83 = 0x83010102 |
+| Iniciar recorrido | 0x82 | [1, 1, 2] | 0x83 = 0x83010201 |
+| Finalizar recorrido | 0x82 | [2, 1, 2] | 0x83 = 0x83010202 |
+
+Las respuestas de calibración se interpretan como palabra de 32 bits en orden big-endian en el código de referencia. El adaptador debe exigir al menos cuatro bytes y validar la palabra completa, no solo el byte final.
+
+### Requisito de longitud del Feature Report
+
+Sense Calibrator obtiene el tamaño declarado por el descriptor HID para el Feature Report y rellena el buffer enviado hasta esa longitud. Su documentación indica que el firmware puede descartar silenciosamente una petición si el buffer es más corto. Por lo tanto, no es correcto implementar los payloads de las tablas como buffers de tres bytes sin consultar primero el descriptor de cada mando.
+
+La longitud real debe derivarse del descriptor WebHID de la unidad conectada; no se debe fijar a mano un tamaño supuesto ni reutilizar el tamaño de otra familia.
+
+## Riesgos y diferencias que impiden habilitar escritura ahora
+
+1. **Sesiones parciales:** los comandos de inicio pueden dejar una sesión de calibración abierta. No se ha confirmado un comando de cancelación seguro. Nunca ejecutar automáticamente un comando de fin como “limpieza”: podría aplicar una calibración parcial.
+2. **Respuesta atrasada:** las parejas 0x90/0x91/0x92 y 0x82/0x83 requieren exclusión mutua. Tras un timeout, la conexión debe quedar inutilizable hasta desconectar/reconectar y volver a crear el controlador.
+3. **DS4 y DS5 no comparten el mismo contrato:** DS4 usa dos respuestas de estado 0x91 y 0x92; DS5 usa la palabra 0x83. No crear un parser genérico que acepte ambos formatos.
+4. **Persistencia separada:** calibrar en RAM y guardar en NVS son operaciones distintas. No consultar ni modificar NVS en la primera implementación de calibración temporal.
+5. **Evidencia de hardware insuficiente:** el repositorio ds4-tools advierte que sus scripts de calibración se probaron en solo dos mandos DS4 y que una diferencia de hardware podría inutilizar un mando. Su script DS5 se describe como experimental y probado con firmware antiguo. Esto no permite declarar compatibilidad general.
+6. **DualSense Edge:** excluirlo; sus módulos y almacenamiento tienen particularidades propias.
+
+## Puerta de seguridad antes de cualquier implementación WebHID de escritura
+
+- Mantener `CALIBRATION_PROTOCOL_VERIFIED = false`.
+- No llamar `sendFeatureReport` desde la interfaz ni desde el analizador.
+- Completar un parser puro de tramas simuladas para cada protocolo, con pruebas de respuestas válidas, truncadas, IDs equivocados, estados de rechazo y bytes extra.
+- Diseñar una cola por dispositivo, un único plazo total por pareja solicitud/respuesta y bloqueo permanente de esa instancia tras timeout o desconexión.
+- Probar físicamente en un mando de laboratorio de cada revisión objetivo, con firmware y placa registrados, antes de ofrecer calibración en el taller.
+- No implementar guardado NVS hasta que exista un procedimiento de recuperación independiente y probado.
+
