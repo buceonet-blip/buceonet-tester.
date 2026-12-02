@@ -57,7 +57,14 @@
     }
     return fallback;
   }
+  // BLOQUEO DE SEGURIDAD: el protocolo aún no fue validado físicamente en mandos reales.
+  // No enviar Feature Reports hasta completar auditoría y pruebas controladas.
+  const CALIBRATION_PROTOCOL_VERIFIED = false;
+
   async function send(id, values) {
+    if (!CALIBRATION_PROTOCOL_VERIFIED) {
+      throw new Error("La calibración USB está en revisión técnica. No se enviaron comandos al mando.");
+    }
     const length = reportSize(state.device, id, values.length);
     const data = new Uint8Array(length);
     data.set(values.slice(0, length));
