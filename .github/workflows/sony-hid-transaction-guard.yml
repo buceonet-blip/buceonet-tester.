@@ -13,7 +13,9 @@ on:
     branches: ["feature/**"]
     paths:
       - "sony-hid-transaction-guard.js"
+      - "sony-calibration-parsers.js"
       - "tests/sony-hid-transaction-guard.test.mjs"
+      - "tests/sony-calibration-parsers.test.mjs"
       - ".github/workflows/sony-hid-transaction-guard.yml"
 
 permissions:
