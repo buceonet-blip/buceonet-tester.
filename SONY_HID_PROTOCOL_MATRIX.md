@@ -135,10 +135,11 @@ Archivo: `sony-range-analysis.js`.
 - Divide el recorrido en sectores angulares configurables (36 por defecto).
 - Completa sectores intermedios solo cuando dos muestras consecutivas forman un arco corto; usa una estimación conservadora del radio de la cuerda, no rellena huecos grandes.
 - Mide por separado la cobertura angular, el alcance de los cuatro extremos, los giros acumulados y el giro en sentido contrario para cada stick.
+- Exige al menos 120 muestras válidas por stick antes de declarar completo un recorrido; completar los movimientos con muy pocas muestras no alcanza.
 - No declara completo un stick inmóvil, una prueba de cuatro puntos cardinales, un recorrido en un solo sentido o un recorrido que no alcance algún extremo.
 - Los umbrales son criterios de evaluación de software y todavía no se consideran umbrales de calibración validados en hardware.
 
-Pruebas simuladas: `tests/sony-range-analysis.test.mjs`. Incluyen reportes inválidos, stick inmóvil, cuatro puntos aislados, recorrido en un sentido, ambos sentidos, falta de un extremo, interpolación entre muestras y saturación radial.
+Pruebas simuladas: `tests/sony-range-analysis.test.mjs`. Incluyen reportes inválidos, stick inmóvil, cuatro puntos aislados, recorrido en un sentido, ambos sentidos, falta de un extremo, interpolación entre muestras, saturación radial, cantidad mínima de muestras y evaluación independiente de cada stick.
 
 Este módulo no inicia sesiones de calibración, no escribe Feature Reports, no guarda valores y no modifica el hardware. La finalización que informa es únicamente el resultado del analizador; no envía ningún comando de fin al mando.
 
