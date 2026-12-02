@@ -144,3 +144,20 @@ Pruebas simuladas: `tests/sony-range-analysis.test.mjs`. Incluyen reportes invá
 Este módulo no inicia sesiones de calibración, no escribe Feature Reports, no guarda valores y no modifica el hardware. La finalización que informa es únicamente el resultado del analizador; no envía ningún comando de fin al mando.
 
 **Pendiente:** ejecutar la suite en CI y comparar las mediciones con capturas USB reales de mandos de laboratorio antes de fijar criterios definitivos.
+
+
+## Analizador de centro en reposo (solo lectura)
+
+Archivo: `sony-center-analysis.js`.
+
+- Recibe muestras ya decodificadas de los cuatro ejes; no abre dispositivos ni accede a WebHID.
+- Calcula la mediana X/Y de cada stick por separado.
+- Estima el ruido de cada eje mediante el intervalo percentil P95-P05, reduciendo la influencia de picos aislados.
+- Calcula el desplazamiento radial del centro medido respecto del punto neutral (0, 0).
+- Clasifica cada stick como `insufficient` (muestras insuficientes), `noisy` (ruido superior al umbral), `displaced` (centro estable pero desplazado) o `centered`.
+- Usa una ventana limitada de muestras y permite reiniciar la captura.
+- Los valores predeterminados (120 muestras, tolerancia de centro 0.08 y ruido máximo por eje 0.035) son umbrales provisionales del analizador, no especificaciones oficiales de Sony ni límites validados en hardware.
+
+Pruebas simuladas: `tests/sony-center-analysis.test.mjs`. Cubren centro normal, desplazamiento X/Y, ruido, datos insuficientes, evaluación independiente, outlier aislado, validación de rango, reinicio y límite de ventana.
+
+Este módulo no centra automáticamente el stick, no inicia una sesión de calibración, no envía Feature Reports, no guarda valores y no modifica el mando. La etiqueta `centered` describe únicamente la medición matemática dentro de los umbrales configurados.
