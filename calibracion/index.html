@@ -24,6 +24,19 @@
   }
   consent.addEventListener('change',apply);apply();
   new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
+  // BUCEONET_AUTO_CONNECT_AUTHORIZED: conectar sin selector si hay un único mando compatible previamente autorizado.
+  window.addEventListener('load',async function(){
+   try{
+    if(!('hid' in navigator)||typeof window.connect!=='function')return;
+    const devices=await navigator.hid.getDevices();
+    const supported=devices.filter(d=>d.vendorId===1356&&[1476,2508,3302].includes(d.productId));
+    if(devices.length===1&&supported.length===1){
+     const connectButton=document.getElementById('btnconnect');
+     if(connectButton)connectButton.disabled=true;
+     await window.connect();
+    }
+   }catch(error){console.warn('Buceonet: conexión automática no disponible; se puede conectar manualmente.',error);}
+  });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
