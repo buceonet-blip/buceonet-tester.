@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "sony-calibration-state.js"
+      - "script.js"
       - "tests/**"
       - ".github/workflows/calibration-safety-tests.yml"
   push:
@@ -27,5 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Comprobar sintaxis del Tester
+        run: node --check script.js
       - name: Ejecutar pruebas de seguridad
         run: node --test tests/*.test.mjs
