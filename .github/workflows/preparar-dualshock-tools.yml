@@ -67,12 +67,6 @@ jobs:
           html = html.replace('<span id="curLang">English</span>', '<span id="curLang">Español</span>')
           html = html.replace('<html lang="en" data-bs-theme="dark">', '<html lang="es" data-bs-theme="dark">')
           h.write_text(html)
-          p.write_text(s)
-          h = Path("index.html")
-          html = h.read_text()
-          html = html.replace('<span id="curLang">English</span>', '<span id="curLang">Español</span>')
-          html = html.replace('<html lang="en" data-bs-theme="dark">', '<html lang="es" data-bs-theme="dark">')
-          h.write_text(html)
           PY
 
       - name: Compilar versión oficial
