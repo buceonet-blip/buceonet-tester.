@@ -69,14 +69,18 @@ jobs:
               raise SystemExit("No se encontró el script de protección y detección Buceonet.")
           guard_script = original[script_start:script_end + len("</script>")]
 
-          nav_end = html.find("</nav>")
-          body_end = html.lower().rfind("</body>")
-          if nav_end < 0 or body_end < 0:
-              raise SystemExit("El HTML oficial no contiene los puntos de inserción esperados.")
+          # El minificador de producción elimina las etiquetas de cierre opcionales
+          # </nav> y </body>; insertar usando el contenedor principal y añadir el
+          # script al final del documento para no depender de esas etiquetas.
+          import re
+          container_match = re.search(r'<div\s+class="container p-2">', html, re.IGNORECASE)
+          if not container_match:
+              container_match = re.search(r'<div\s+class=container\s+p-2>', html, re.IGNORECASE)
+          if not container_match:
+              raise SystemExit("No se encontró el contenedor principal para insertar el aviso Buceonet.")
 
-          html = html[:nav_end + len("</nav>")] + "\n" + consent + "\n" + html[nav_end + len("</nav>"):]
-          body_end = html.lower().rfind("</body>")
-          html = html[:body_end] + "\n" + guard_script + "\n" + html[body_end:]
+          html = html[:container_match.start()] + consent + "\n" + html[container_match.start():]
+          html = html.rstrip() + "\n" + guard_script + "\n"
 
           if "buceonet-calibration-accepted" not in html or "calibration_history_restore" not in html:
               raise SystemExit("La validación de la capa Buceonet no pasó.")
