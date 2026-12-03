@@ -915,4 +915,20 @@
   // La GUI original se carga directamente en el iframe local.
 
 
+  // Navegación entre las pantallas de la nueva web Buceonet.
+  const pageNavButtons = document.querySelectorAll(".nav-item[data-view]");
+  const pageViews = document.querySelectorAll(".page-view");
+  pageNavButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.view;
+      pageViews.forEach(view => { view.hidden = view.id !== `view-${target}`; });
+      pageNavButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-current", selected ? "page" : "false");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
 })();
