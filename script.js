@@ -257,26 +257,7 @@
       syncCalibrationFrame();
     });
 
-    // Cargar la GUI pesada solo cuando el usuario se acerque a calibración.
-    // Así el Tester y el resto de la página pueden mostrarse primero.
-    const loadCalibrationInterface = () => {
-      if (!calibrationFrame.src || calibrationFrame.src === "about:blank") {
-        calibrationFrame.src = calibrationFrame.dataset.src;
-      }
-    };
-
-    if ("IntersectionObserver" in window) {
-      const calibrationObserver = new IntersectionObserver((entries) => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          loadCalibrationInterface();
-          calibrationObserver.disconnect();
-        }
-      }, { rootMargin: "500px 0px" });
-      calibrationObserver.observe(calibrationFrame);
-    } else {
-      // Compatibilidad con navegadores antiguos.
-      calibrationFrame.src = calibrationFrame.dataset.src;
-    }
+    // El atributo loading="lazy" del iframe controla la carga sin observadores adicionales.
   }
 
   function setConnected(gamepad) {
