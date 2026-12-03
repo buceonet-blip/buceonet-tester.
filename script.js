@@ -909,17 +909,17 @@
   });
 
   // WHATSAPP DEL TESTER
-  // Navega en la misma pestaña: al volver desde WhatsApp, el navegador
-  // recupera el Tester en lugar de dejar una pestaña vacía abierta.
+  // Abre WhatsApp Web directamente en una pestaña nueva y conserva el Tester.
 
   $("whatsappButton").addEventListener("click", () => {
     const message = encodeURIComponent(
       "Hola Buceonet, probé mi control con el Tester y quisiera consultar por una revisión."
     );
 
-    window.location.assign(
-      `https://wa.me/59899525777?text=${message}`
-    );
+    const whatsappUrl =
+      `https://web.whatsapp.com/send?phone=59899525777&text=${message}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 
   // SEGURIDAD HTTPS
