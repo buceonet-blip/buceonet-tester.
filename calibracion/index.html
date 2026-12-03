@@ -3,6 +3,7 @@
 <strong>⚠️ Aviso importante — Buceonet Videojuegos</strong>
 <p class="mb-2">La calibración modifica datos internos del joystick. Una interrupción, desconexión o batería descargada durante el procedimiento puede dañarlo. No calibres para intentar corregir drift mecánico sin reemplazar primero el módulo defectuoso. El procedimiento queda bajo tu responsabilidad.</p>
 <div class="form-check"><input class="form-check-input" type="checkbox" id="buceonet-calibration-accepted"><label class="form-check-label" for="buceonet-calibration-accepted">Leí el aviso y acepto realizar el procedimiento bajo mi responsabilidad.</label></div>
+<div class="mt-3"><button type="button" class="btn btn-warning" id="buceonet-calibration-accept-button" disabled>Aceptar y habilitar calibración</button></div>
 </div>
 <div class="small text-body-secondary" id="buceonet-calibration-state">Podés conectar el joystick y observar los análogos. Las opciones de calibración se habilitan al aceptar el aviso.</div>
 </div>
@@ -13,6 +14,9 @@
   const consent=document.getElementById('buceonet-calibration-accepted');
   if(!consent||consent.dataset.bound==='1')return;
   consent.dataset.bound='1';
+  const acceptButton=document.getElementById('buceonet-calibration-accept-button');
+  let accepted=false;
+  if(acceptButton)acceptButton.disabled=true;
   // Defensa adicional: impedir por captura cualquier acción de escritura si otro script
   // intenta volver a habilitar un botón antes de que el usuario acepte.
   const safeActions=['connect()','disconnect()','show_info_tab()','show_quick_test_modal()','refresh_nvstatus()','welcome_accepted();'];
@@ -23,7 +27,7 @@
    const original=window[name];
    if(typeof original!=='function'||original.__buceonetGuarded)return;
    const guarded=function(...args){
-    if(!consent.checked){
+    if(!accepted){
      const state=document.getElementById('buceonet-calibration-state');
      if(state)state.textContent='Primero leé y aceptá el aviso de responsabilidad para habilitar esta acción.';
      return;
@@ -34,11 +38,13 @@
    window[name]=guarded;
   }
   protectedActions.forEach(protectAction);
+  // El módulo de DualShock-Tools puede definir las funciones después de este script.
+  window.addEventListener('load',function(){protectedActions.forEach(protectAction);});
   document.addEventListener('click',function(event){
    const button=event.target.closest&&event.target.closest('[onclick]');
-   if(!button||consent.checked)return;
+   if(!button||accepted)return;
    const action=(button.getAttribute('onclick')||'').replace(/\s+/g,'');
-   const actionName=(action.match(/^([a-zA-Z_$][\\w$]*)\\(/)||[])[1];
+   const actionName=(action.match(/^([a-zA-Z_$][\w$]* )\(/)||[])[1];
    if(!protectedActions.includes(actionName))return;
    event.preventDefault();
    event.stopImmediatePropagation();
@@ -55,7 +61,8 @@
    });
   }
   function apply(){
-   const ok=consent.checked;
+   const ok=accepted;
+   if(acceptButton)acceptButton.disabled=!consent.checked||accepted;
    getButtons().forEach(b=>{
     if(b.dataset.buceonetOriginalDisabled===undefined)b.dataset.buceonetOriginalDisabled=b.disabled?'1':'0';
     b.disabled=b.dataset.buceonetOriginalDisabled==='1'||!ok;
@@ -64,7 +71,15 @@
    const state=document.getElementById('buceonet-calibration-state');
    if(state)state.textContent=ok?'Aceptación registrada. Ya podés utilizar las opciones de calibración.':'Podés conectar el joystick y observar los análogos. Todas las acciones que modifican el mando permanecen bloqueadas hasta aceptar el aviso.';
   }
-  consent.addEventListener('change',apply);apply();
+  consent.addEventListener('change',apply);
+  if(acceptButton)acceptButton.addEventListener('click',function(){
+   if(!consent.checked)return;
+   accepted=true;
+   acceptButton.disabled=true;
+   acceptButton.textContent='Aceptación registrada';
+   apply();
+  });
+  apply();
   new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
   // BUCEONET_GAMEPAD_DETECTION: detectar mandos con Gamepad API sin reemplazar WebHID.
   function setupGamepadDetection(){
