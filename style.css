@@ -1115,3 +1115,30 @@ body.calibration-active .topbar .status-pill { display: none; }
     box-shadow: inset 3px 0 0 var(--cyan);
   }
 }
+
+
+/* Corrección definitiva de navegación en pantallas de PC. */
+@media screen and (min-width: 761px) {
+  nav.side-nav {
+    position: fixed !important;
+    top: 50vh !important;
+    bottom: auto !important;
+    left: 12px !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+    width: 172px !important;
+    max-width: 172px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    z-index: 1000 !important;
+  }
+  nav.side-nav .nav-item {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    min-height: 0 !important;
+  }
+}
