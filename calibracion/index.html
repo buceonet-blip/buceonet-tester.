@@ -38,7 +38,8 @@
    const button=event.target.closest&&event.target.closest('[onclick]');
    if(!button||consent.checked)return;
    const action=(button.getAttribute('onclick')||'').replace(/\s+/g,'');
-   if(safeActions.includes(action))return;
+   const actionName=(action.match(/^([a-zA-Z_$][\\w$]*)\\(/)||[])[1];
+   if(!protectedActions.includes(actionName))return;
    event.preventDefault();
    event.stopImmediatePropagation();
    const state=document.getElementById('buceonet-calibration-state');
@@ -49,7 +50,8 @@
   function getButtons(){
    return [...document.querySelectorAll('button[onclick]')].filter(b=>{
     const action=(b.getAttribute('onclick')||'').replace(/\s+/g,'');
-    return !safeActions.includes(action);
+    const actionName=(action.match(/^([a-zA-Z_$][\\w$]*)\\(/)||[])[1];
+    return protectedActions.includes(actionName);
    });
   }
   function apply(){
