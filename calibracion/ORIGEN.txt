@@ -1,4 +1,1 @@
-DualShock-Tools
-Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io
-Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.
-Compilación oficial con capa de seguridad Buceonet restaurada.
+DualShock-Tools\nProyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io\nSe conserva la interfaz y sus advertencias originales.\nLicencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.\n
