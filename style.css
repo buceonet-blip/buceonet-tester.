@@ -1067,7 +1067,7 @@ body.calibration-active .topbar .status-pill { display: none; }
 }
 
 /* Navegación de la nueva estructura Buceonet */
-.side-nav{position:fixed;z-index:8;left:max(12px,calc((100vw - 1420px)/2));top:50%;transform:translateY(-50%);width:172px;display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(9,16,22,.94);box-shadow:0 16px 44px #0007;backdrop-filter:blur(16px)}
+.side-nav{position:fixed;z-index:8;left:max(10px,calc((100vw - 1480px)/2));top:50%;transform:translateY(-50%);width:172px;display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(9,16,22,.94);box-shadow:0 16px 44px #0007;backdrop-filter:blur(16px)}
 .nav-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:13px 11px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;line-height:1.35;transition:.2s ease}
 .nav-item:hover,.nav-item.active{color:var(--text);border-color:#80612e;background:linear-gradient(110deg,#9c702d38,#d6ad5518)}
 .nav-item.active{box-shadow:inset 3px 0 0 var(--cyan)}
