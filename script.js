@@ -1,6 +1,7 @@
 
 (() => {
   "use strict";
+  // La interfaz DualShock-Tools se carga de forma diferida al acercarse a su sección.
 
   const $ = id => document.getElementById(id);
 
