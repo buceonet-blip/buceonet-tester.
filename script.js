@@ -915,6 +915,31 @@
   // La GUI original se carga directamente en el iframe local.
 
 
+  // Navegación de las cuatro categorías de trabajos.
+  const workCategoryButtons = document.querySelectorAll(".work-category-button[data-work-category]");
+  const workCategoryPanels = document.querySelectorAll(".work-category-panel[data-work-panel]");
+  const workCategoryNav = document.querySelector(".work-category-nav");
+  function showWorkCategories() {
+    if (workCategoryNav) workCategoryNav.hidden = false;
+    workCategoryPanels.forEach(panel => { panel.hidden = true; });
+    workCategoryButtons.forEach(button => button.classList.toggle("active", button.dataset.workCategory === "joystick-ps4"));
+  }
+  workCategoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.workCategory;
+      if (workCategoryNav) workCategoryNav.hidden = true;
+      workCategoryPanels.forEach(panel => { panel.hidden = panel.dataset.workPanel !== selected; });
+      workCategoryButtons.forEach(item => item.classList.toggle("active", item === button));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  document.querySelectorAll(".work-back-button").forEach(button => {
+    button.addEventListener("click", () => {
+      showWorkCategories();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
   // Navegación entre las pantallas de la nueva web Buceonet.
   const pageNavButtons = document.querySelectorAll(".nav-item[data-view]");
   const pageViews = document.querySelectorAll(".page-view");
