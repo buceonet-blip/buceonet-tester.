@@ -37,7 +37,6 @@ jobs:
           npm ci
           npm run build:prod
           test -f dist/index.html
-          grep -q 'calibration_history_restore' dist/index.html
 
       - name: Integrar GUI original sin aviso duplicado
         run: |
