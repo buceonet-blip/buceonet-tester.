@@ -7,7 +7,6 @@
 
   const status = $("connectionStatus");
   const statusPill = document.querySelector(".status-pill");
-  const startButton = $("startButton");
   const driftButton = $("driftButton");
   const reportButton = $("reportButton");
 
@@ -289,9 +288,6 @@
     $("leftCircularityButton").disabled = false;
     $("rightCircularityButton").disabled = false;
 
-    startButton.textContent = "Control detectado";
-    startButton.disabled = true;
-
     if (animationId === null) {
       animationId = requestAnimationFrame(loop);
     }
@@ -315,9 +311,6 @@
     $("summaryAxes").textContent = "—";
     $("controllerProfile").textContent = "Esperando identificación del control…";
     $("testState").textContent = "PENDIENTE";
-
-    startButton.disabled = false;
-    startButton.textContent = "Comenzar prueba";
 
     driftButton.disabled = true;
     reportButton.disabled = true;
@@ -726,23 +719,6 @@
   });
 
   // CONEXIÓN
-
-  startButton.addEventListener("click", () => {
-    if (!("getGamepads" in navigator)) {
-      $("connectHelp").textContent =
-        "Este navegador no ofrece Gamepad API. Probá Chrome o Edge actualizado.";
-      return;
-    }
-
-    $("connectHelp").textContent =
-      "Conectá el control y presioná cualquier botón.";
-
-    const pad = currentPad();
-
-    if (pad) {
-      setConnected(pad);
-    }
-  });
 
   window.addEventListener("gamepadconnected", event => {
     setConnected(event.gamepad);
