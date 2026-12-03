@@ -100,6 +100,7 @@ jobs:
           grep -q 'buceonet-calibration-accepted' calibracion/index.html
           grep -q 'calibration_history_restore' calibracion/index.html
           grep -q 'BUCEONET_GAMEPAD_DETECTION' calibracion/index.html
+          grep -q 'return protectedActions.includes(actionName);' calibracion/index.html
           test -f calibracion/ORIGEN.txt
 
       - name: Guardar compilación en la rama de pruebas
