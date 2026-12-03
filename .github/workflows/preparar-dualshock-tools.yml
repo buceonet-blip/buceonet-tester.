@@ -2,6 +2,11 @@ name: Preparar DualShock-Tools para Buceonet
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/integrar-dualshock-tools
+    paths-ignore:
+      - "calibracion/**"
 
 permissions:
   contents: write
