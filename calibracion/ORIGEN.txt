@@ -1,4 +1,4 @@
 DualShock-Tools
 Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io
 Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.
-Compilación generada desde el repositorio oficial.
+Compilación oficial con capa de seguridad Buceonet restaurada.
