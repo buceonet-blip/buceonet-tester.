@@ -24,11 +24,6 @@ jobs:
         with:
           node-version: 20
 
-      - name: Guardar personalizaciones de Buceonet
-        run: |
-          test -f calibracion/index.html
-          cp calibracion/index.html /tmp/buceonet-calibracion-original.html
-
       - name: Descargar código oficial DualShock-Tools
         run: |
           curl -L --fail --retry 3 https://github.com/dualshock-tools/dualshock-tools.github.io/archive/refs/heads/main.zip -o /tmp/dualshock-tools.zip
@@ -42,64 +37,20 @@ jobs:
           npm ci
           npm run build:prod
           test -f dist/index.html
+          grep -q 'calibration_history_restore' dist/index.html
 
-      - name: Integrar compilación y restaurar capa Buceonet
+      - name: Integrar GUI original sin aviso duplicado
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-
-          original = Path("/tmp/buceonet-calibracion-original.html").read_text(encoding="utf-8")
-          dist = Path("/tmp/dualshock-tools/source/dist/index.html")
-          html = dist.read_text(encoding="utf-8")
-
-          consent_start = original.find('<div id="buceonet-calibration-consent"')
-          consent_end = original.find('<div class="container p-2">', consent_start)
-          if consent_start < 0 or consent_end < 0:
-              raise SystemExit("No se encontró completa la sección de consentimiento Buceonet.")
-          consent = original[consent_start:consent_end].rstrip()
-
-          script_marker = original.find("// BUCEONET_GAMEPAD_DETECTION")
-          script_body = original.rfind("(function(){", 0, script_marker) if script_marker >= 0 else -1
-          script_start = original.rfind("<script>", 0, script_body) if script_body >= 0 else -1
-          script_end = original.find("</script>", script_start)
-          if script_start < 0 or script_end < 0:
-              raise SystemExit("No se encontró el script de protección y detección Buceonet.")
-          guard_script = original[script_start:script_end + len("</script>")]
-
-          # El minificador de producción elimina las etiquetas de cierre opcionales
-          # </nav> y </body>; insertar usando el contenedor principal y añadir el
-          # script al final del documento para no depender de esas etiquetas.
-          import re
-          container_match = re.search(r'<div\s+class="container p-2">', html, re.IGNORECASE)
-          if not container_match:
-              container_match = re.search(r'<div\s+class=container\s+p-2>', html, re.IGNORECASE)
-          if not container_match:
-              raise SystemExit("No se encontró el contenedor principal para insertar el aviso Buceonet.")
-
-          html = html[:container_match.start()] + consent + "\n" + html[container_match.start():]
-          html = html.rstrip() + "\n" + guard_script + "\n"
-
-          if "buceonet-calibration-accepted" not in html or "calibration_history_restore" not in html:
-              raise SystemExit("La validación de la capa Buceonet no pasó.")
-          dist.write_text(html, encoding="utf-8")
-          PY
           rm -rf calibracion
           mkdir -p calibracion
           cp -a /tmp/dualshock-tools/source/dist/. calibracion/
           if [ -f /tmp/dualshock-tools/source/LICENSE.txt ]; then
             cp /tmp/dualshock-tools/source/LICENSE.txt calibracion/LICENSE-DUALSHOCK-TOOLS.txt
           fi
-          printf '%s\n' 'DualShock-Tools' 'Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io' 'Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.' 'Compilación oficial con capa de seguridad Buceonet restaurada.' > calibracion/ORIGEN.txt
-
-      - name: Verificar personalizaciones antes de guardar
-        run: |
-          grep -q 'buceonet-calibration-consent' calibracion/index.html
-          grep -q 'buceonet-calibration-accepted' calibracion/index.html
-          grep -q 'calibration_history_restore' calibracion/index.html
-          grep -q 'BUCEONET_GAMEPAD_DETECTION' calibracion/index.html
-          grep -q 'return protectedActions.includes(actionName);' calibracion/index.html
-          test -f calibracion/ORIGEN.txt
+          printf '%s\\n' 'DualShock-Tools' 'Proyecto original: https://github.com/dualshock-tools/dualshock-tools.github.io' 'Se conserva la interfaz y sus advertencias originales.' 'Licencia MIT: consultar LICENSE-DUALSHOCK-TOOLS.txt.' > calibracion/ORIGEN.txt
+          test -s calibracion/index.html
+          ! grep -q 'buceonet-calibration-consent' calibracion/index.html
 
       - name: Guardar compilación en la rama de pruebas
         run: |
@@ -107,7 +58,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add calibracion
-            git commit -m "Preparar DualShock-Tools conservando protecciones Buceonet"
+            git commit -m "Simplificar integración con GUI original DualShock-Tools"
             git fetch origin feature/integrar-dualshock-tools
             git rebase origin/feature/integrar-dualshock-tools
             git push origin HEAD:feature/integrar-dualshock-tools
