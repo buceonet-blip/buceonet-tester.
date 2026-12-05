@@ -1245,10 +1245,15 @@ body.calibration-active .topbar .status-pill { display: none; }
   overflow:hidden;
 }
 
-/* Consolas PS4: una foto por fila, ocupando todo el ancho disponible sin recortar. */
+/* Consolas PS4: mismo diseño de dos columnas que las demás categorías en PC. */
 .work-category-panel[data-work-panel="consolas-ps4"] .work-gallery{
-  grid-template-columns:minmax(0,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   width:100%;
+}
+@media(max-width:650px){
+  .work-category-panel[data-work-panel="consolas-ps4"] .work-gallery{
+    grid-template-columns:1fr;
+  }
 }
 .work-category-panel[data-work-panel="consolas-ps4"] .work-photo img{
   display:block;
