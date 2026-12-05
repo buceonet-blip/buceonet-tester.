@@ -1258,9 +1258,15 @@ body.calibration-active .topbar .status-pill { display: none; }
 .work-category-panel[data-work-panel="consolas-ps4"] .work-photo img{
   display:block;
   width:100%;
-  height:auto;
+  height:clamp(210px,28vw,360px);
   max-height:none;
   object-fit:contain;
   margin:0 auto;
+}
+@media(max-width:650px){
+  .work-category-panel[data-work-panel="consolas-ps4"] .work-photo img{
+    height:auto;
+    max-height:380px;
+  }
 }
 
