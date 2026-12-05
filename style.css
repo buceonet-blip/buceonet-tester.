@@ -1245,3 +1245,17 @@ body.calibration-active .topbar .status-pill { display: none; }
   overflow:hidden;
 }
 
+/* Consolas PS4: una foto por fila, ocupando todo el ancho disponible sin recortar. */
+.work-category-panel[data-work-panel="consolas-ps4"] .work-gallery{
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+.work-category-panel[data-work-panel="consolas-ps4"] .work-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  margin:0 auto;
+}
+
