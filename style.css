@@ -1356,7 +1356,7 @@ body.calibration-active .topbar .status-pill { display: none; }
     flex: 1 1 0 !important;
     width: 0 !important;
     min-width: 0 !important;
-    min-height: 57px !important;
+    min-height: 78px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -1372,7 +1372,7 @@ body.calibration-active .topbar .status-pill { display: none; }
   }
   nav.side-nav .nav-icon {
     flex: 0 0 auto !important;
-    font-size: 17px !important;
+    font-size: 24px !important;
   }
   body .container {
     padding-bottom: 110px !important;
