@@ -1533,3 +1533,45 @@ body.calibration-active .topbar .status-pill { display: none; }
   .familia-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .familia-demo-video { max-height: 360px; }
 }
+
+
+/* Visor temporal de capturas de BUCEONET FAMILIA. */
+body.familia-lightbox-open { overflow: hidden; }
+.familia-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: rgba(0, 0, 0, .94);
+  opacity: 0;
+  cursor: zoom-out;
+  transition: opacity .22s ease;
+}
+.familia-lightbox.is-visible { opacity: 1; }
+.familia-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1500px);
+  max-height: 86vh;
+  object-fit: contain;
+  border: 1px solid #8b713d;
+  border-radius: 12px;
+  box-shadow: 0 18px 70px #000b;
+}
+.familia-lightbox-hint {
+  color: #e5d3a5;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+@media(max-width:650px) {
+  .familia-lightbox { padding: 12px; gap: 12px; }
+  .familia-lightbox img { max-width: 96vw; max-height: 82vh; }
+  .familia-lightbox-hint { font-size: 11px; }
+}
