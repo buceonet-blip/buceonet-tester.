@@ -1433,3 +1433,64 @@ body.calibration-active .topbar .status-pill { display: none; }
   nav.side-nav > .nav-item > span:last-child { display: block; max-width: 100%; }
   body .container { padding-bottom: 125px !important; }
 }
+
+
+/* Guías de instalación y juego de BUCEONET FAMILIA. */
+.familia-guide {
+  margin-top: 30px;
+  padding: clamp(17px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #121c24, #0a1118);
+}
+.familia-guide-heading { max-width: 720px; margin: 0 auto 22px; text-align: center; }
+.familia-guide-heading h2 { margin: 12px 0 8px; font-size: clamp(21px, 3.5vw, 28px); }
+.familia-guide-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.familia-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.familia-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #343b3e;
+  border-radius: 12px;
+  background: #0a1118;
+}
+.familia-step-number {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #9a793d;
+  background: #382b16;
+  color: #f5d98f;
+  font-weight: 900;
+  font-size: 14px;
+}
+.familia-steps li strong { display: block; margin: 2px 0 5px; color: var(--text); font-size: 13px; }
+.familia-steps li p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.familia-guide-note {
+  margin: 17px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid #9a793d;
+  border-radius: 5px;
+  background: #21190e66;
+  color: #e5d8bd;
+  font-size: 11px;
+  line-height: 1.65;
+}
+@media(max-width:650px) {
+  .familia-steps { grid-template-columns: 1fr; gap: 10px; }
+  .familia-steps li { padding: 13px; }
+}
