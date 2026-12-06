@@ -915,4 +915,31 @@
   // La GUI original se carga directamente en el iframe local.
 
 
+  // Las cuatro categorías permanecen visibles; solo cambia la galería seleccionada.
+  const workCategoryButtons = document.querySelectorAll(".work-category-button[data-work-category]");
+  const workCategoryPanels = document.querySelectorAll(".work-category-panel[data-work-panel]");
+  workCategoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.workCategory;
+      workCategoryPanels.forEach(panel => { panel.hidden = panel.dataset.workPanel !== selected; });
+      workCategoryButtons.forEach(item => item.classList.toggle("active", item === button));
+    });
+  });
+
+  // Navegación entre las pantallas de la nueva web Buceonet.
+  const pageNavButtons = document.querySelectorAll(".nav-item[data-view]");
+  const pageViews = document.querySelectorAll(".page-view");
+  pageNavButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.view;
+      pageViews.forEach(view => { view.hidden = view.id !== `view-${target}`; });
+      pageNavButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-current", selected ? "page" : "false");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
 })();

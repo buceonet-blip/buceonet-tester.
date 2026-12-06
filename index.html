@@ -31,7 +31,13 @@
     </div>
   </section>
 
+  <nav class="side-nav" aria-label="Secciones de Buceonet">
+    <button class="nav-item active" type="button" data-view="tester"><span class="nav-icon">🎮</span><span>Probador de mandos</span></button>
+    <button class="nav-item" type="button" data-view="trabajos"><span class="nav-icon">🛠️</span><span>Nuestros trabajos</span></button>
+    <button class="nav-item" type="button" data-view="promociones"><span class="nav-icon">✨</span><span>Promociones</span></button>
+  </nav>
   <main class="container">
+    <div class="page-view" id="view-tester">
     <section class="hero">
       <img class="hero-logo" src="images/SAVE_20261202_160536.jpg" alt="Buceonet Videojuegos">
       <div class="eyebrow">DIAGNÓSTICO INTERACTIVO</div>
@@ -271,6 +277,106 @@
           <a class="reviews-google-link" href="https://maps.app.goo.gl/YCqjrCe9H2QBUURN6" target="_blank" rel="noopener noreferrer">Leer más opiniones en Google Maps ↗</a>
         </section>
 
+    </div>
+    <section class="page-view content-view" id="view-trabajos" hidden>
+      <div class="content-hero">
+        <span class="eyebrow">BUCEONET VIDEOJUEGOS</span>
+        <h1>Nuestros <span>trabajos</span></h1>
+        <p>Conocé algunas de nuestras reparaciones y trabajos de mantenimiento.</p>
+      </div>
+      <div class="content-panel panel">
+        <div class="work-gallery-intro">
+          <span class="small-tag">TRABAJOS REALES · BUCEONET VIDEOJUEGOS</span>
+          <h2>Elegí una categoría</h2>
+          <p>Seleccioná el tipo de reparación que querés conocer.</p>
+        </div>
+        <div class="work-category-nav" role="group" aria-label="Categorías de trabajos">
+          <button class="work-category-button active" type="button" data-work-category="joystick-ps4">Joystick PS4</button>
+          <button class="work-category-button" type="button" data-work-category="joystick-ps5">Joystick PS5</button>
+          <button class="work-category-button" type="button" data-work-category="consolas-ps4">Consolas PS4</button>
+          <button class="work-category-button" type="button" data-work-category="consolas-ps5">Consolas PS5</button>
+        </div>
+        <div class="work-category-panel" data-work-panel="joystick-ps4">
+          <div class="work-gallery-intro">
+            <span class="small-tag">TRABAJOS REALES · PLAYSTATION 4</span>
+            <h2>Reparaciones de joystick PS4</h2>
+            <p>Algunos trabajos realizados en nuestro taller Buceonet Videojuegos.</p>
+          </div>
+          <div class="work-gallery" aria-label="Galería de trabajos de joystick PlayStation 4">
+            <figure class="work-photo"><img src="images/trabajos-joystick-ps4/1.jpeg" alt="Reparación de joystick PS4 1" loading="lazy"><figcaption>Reparación de joystick PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-joystick-ps4/2.jpeg" alt="Reparación de joystick PS4 2" loading="lazy"><figcaption>Reparación de joystick PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-joystick-ps4/3.jpeg" alt="Reparación de joystick PS4 3" loading="lazy"><figcaption>Reparación de joystick PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-joystick-ps4/4.jpeg" alt="Reparación de joystick PS4 4" loading="lazy"><figcaption>Reparación de joystick PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-joystick-ps4/5.jpeg" alt="Reparación de joystick PS4 5" loading="lazy"><figcaption>Reparación de joystick PS4</figcaption></figure>
+            <figure class="work-photo work-video"><video controls playsinline preload="metadata" aria-label="Video de reparación de joystick PS4"><source src="images/trabajos-joystick-ps4/instagram_1796327682398.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video><figcaption>Video de reparación de joystick PS4</figcaption></figure>
+          </div>
+        </div>
+        <div class="work-category-panel" data-work-panel="joystick-ps5" hidden>
+          <div class="work-gallery-intro">
+            <span class="small-tag">TRABAJOS REALES · JOYSTICK PLAYSTATION 5</span>
+            <h2>Reparaciones de joystick PS5</h2>
+            <p>Algunos trabajos realizados en nuestro taller Buceonet Videojuegos.</p>
+          </div>
+          <div class="work-gallery" aria-label="Galería de trabajos de joystick PlayStation 5">
+            <figure class="work-photo"><img src="images/trabajos-ps5/image_97b98893.jpg" alt="Reparación de joystick PS5 1" loading="lazy"><figcaption>Reparación de joystick PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-ps5/image_80be1389.jpg" alt="Reparación de joystick PS5 2" loading="lazy"><figcaption>Reparación de joystick PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-ps5/image_bab6c876.jpg" alt="Reparación de joystick PS5 3" loading="lazy"><figcaption>Reparación de joystick PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-ps5/image_74fb2001.jpg" alt="Reparación de joystick PS5 4" loading="lazy"><figcaption>Reparación de joystick PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-ps5/image_180c35f0.jpg" alt="Reparación de joystick PS5 5" loading="lazy"><figcaption>Reparación de joystick PS5</figcaption></figure>
+            <figure class="work-photo work-video"><video controls playsinline preload="metadata" aria-label="Video de reparación de joystick PS5"><source src="images/trabajos-ps5/instagram_1796331742327.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video><figcaption>Video de reparación de joystick PS5</figcaption></figure>
+          </div>
+        </div>
+        <div class="work-category-panel" data-work-panel="consolas-ps4" hidden>
+          <div class="work-gallery-intro">
+            <span class="small-tag">TRABAJOS REALES · PLAYSTATION 4</span>
+            <h2>Reparaciones de consolas PS4</h2>
+            <p>Algunos trabajos realizados en nuestro taller Buceonet Videojuegos.</p>
+          </div>
+          <div class="work-gallery" aria-label="Galería de trabajos de consolas PlayStation 4">
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/1.jpg" alt="Reparación de consola PS4 1" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/2.jpg" alt="Reparación de consola PS4 2" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/3.jpg" alt="Reparación de consola PS4 3" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/4.jpg" alt="Reparación de consola PS4 4" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/5.jpg" alt="Reparación de consola PS4 5" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/6.jpg" alt="Reparación de consola PS4 6" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/7.jpg" alt="Reparación de consola PS4 7" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps4/8.jpg" alt="Reparación de consola PS4 8" loading="lazy"><figcaption>Reparación de consola PS4</figcaption></figure>
+          </div>
+        </div>
+        <div class="work-category-panel" data-work-panel="consolas-ps5" hidden>
+          <div class="work-gallery-intro">
+            <span class="small-tag">TRABAJOS REALES · PLAYSTATION 5</span>
+            <h2>Reparaciones de consolas PS5</h2>
+            <p>Algunos trabajos realizados en nuestro taller Buceonet Videojuegos.</p>
+          </div>
+          <div class="work-gallery" aria-label="Galería de trabajos de consolas PlayStation 5">
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/1.jpg" alt="Reparación de consola PS5 1" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/2.jpg" alt="Reparación de consola PS5 2" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/3.jpg" alt="Reparación de consola PS5 3" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/4.jpg" alt="Reparación de consola PS5 4" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/5.jpg" alt="Reparación de consola PS5 5" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/6.jpg" alt="Reparación de consola PS5 6" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/7.jpg" alt="Reparación de consola PS5 7" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+            <figure class="work-photo"><img src="images/trabajos-consolas-ps5/8.jpg" alt="Reparación de consola PS5 8" loading="lazy"><figcaption>Reparación de consola PS5</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-view content-view" id="view-promociones" hidden>
+      <div class="content-hero">
+        <span class="eyebrow">OPORTUNIDADES BUCEONET</span>
+        <h1>Nuestras <span>promociones</span></h1>
+        <p>Enterate de los servicios destacados y las promociones vigentes.</p>
+      </div>
+      <div class="content-panel panel">
+        <div class="empty-showcase">
+          <div class="showcase-symbol">✨</div>
+          <h2>Próximamente nuevas promociones</h2>
+          <p>Acá vamos a publicar las ofertas y beneficios de Buceonet. Cada promoción tendrá su imagen, descripción y vigencia.</p>
+          <span class="small-tag">SECCIÓN EN PREPARACIÓN</span>
+        </div>
+      </div>
+    </section>
     <footer class="site-footer">
       <div class="footer-brand">BUCEONET <span>VIDEOJUEGOS</span></div>
       <p class="footer-tagline">Reparación y mantenimiento de consolas y joysticks</p>
