@@ -1356,15 +1356,15 @@ body.calibration-active .topbar .status-pill { display: none; }
     flex: 1 1 0 !important;
     width: 0 !important;
     min-width: 0 !important;
-    min-height: 78px !important;
+    min-height: 94px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 7px !important;
-    padding: 9px 3px !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
+    gap: 8px !important;
+    padding: 11px 4px !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
     text-align: center !important;
   }
   nav.side-nav > .nav-item.active {
@@ -1372,9 +1372,9 @@ body.calibration-active .topbar .status-pill { display: none; }
   }
   nav.side-nav .nav-icon {
     flex: 0 0 auto !important;
-    font-size: 24px !important;
+    font-size: 30px !important;
   }
   body .container {
-    padding-bottom: 110px !important;
+    padding-bottom: 126px !important;
   }
 }
