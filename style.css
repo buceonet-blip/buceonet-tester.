@@ -1288,3 +1288,32 @@ body.calibration-active .topbar .status-pill { display: none; }
 .familia-download-pending{margin:20px auto 0;max-width:900px;color:var(--muted);text-align:center;font-size:13px}
 @media(max-width:650px){.work-category-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.familia-guide-grid{grid-template-columns:1fr}.familia-video-card video{max-height:380px;aspect-ratio:4/3}}
 @media(max-width:430px){.work-category-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Galería de capturas de BUCEONET FAMILIA. */
+.familia-gallery-card { margin: 18px 0 24px; padding: 16px; }
+.familia-gallery-card h3 { margin: 4px 0 8px; font-size: 19px; }
+.familia-gallery-card > p { color: var(--muted); line-height: 1.65; }
+.familia-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.familia-shot {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #51452e;
+  border-radius: 10px;
+  background: #05080b;
+}
+.familia-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 650px) {
+  .familia-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
