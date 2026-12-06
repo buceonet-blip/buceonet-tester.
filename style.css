@@ -1410,6 +1410,7 @@ body.calibration-active .topbar .status-pill { display: none; }
   margin-top: 22px; padding: 20px; border: 1px solid #6b5731; border-radius: 15px;
   background: linear-gradient(110deg, #9c702d22, #d6ad550d);
 }
+.familia-download-top { margin-bottom: 2em; }
 .familia-download h2 { margin: 7px 0 4px; font-size: 20px; }
 .familia-download p { margin: 0; }
 .familia-download .primary-button { flex: 0 0 auto; }
