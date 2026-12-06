@@ -1254,3 +1254,24 @@ body.calibration-active .topbar .status-pill { display: none; }
   background:transparent;
 }
 
+
+
+/* Aumentar aproximadamente un 50% los botones laterales únicamente en PC. */
+@media screen and (min-width: 761px) {
+  nav.side-nav {
+    width: 258px !important;
+    max-width: 258px !important;
+    padding: 15px !important;
+    gap: 13.5px !important;
+  }
+  nav.side-nav .nav-item {
+    gap: 15px !important;
+    padding: 19.5px 16.5px !important;
+    font-size: 16.5px !important;
+    line-height: 1.35 !important;
+  }
+  nav.side-nav .nav-icon {
+    flex: 0 0 33px !important;
+    font-size: 27px !important;
+  }
+}
