@@ -942,7 +942,7 @@
     });
   });
 
-  // BUCEONET FAMILIA: ampliar cada captura al tocarla durante 10 segundos.
+  // BUCEONET FAMILIA: presentación automática de las 13 capturas.
   let familiaLightboxTimer = null;
   let familiaLightbox = null;
 
@@ -959,39 +959,64 @@
     document.body.classList.remove("familia-lightbox-open");
   }
 
-  function openFamiliaLightbox(sourceImage) {
+  function openFamiliaLightbox() {
     closeFamiliaLightbox();
+
+    const captures = Array.from(
+      document.querySelectorAll(".familia-shot img")
+    );
+    if (!captures.length) return;
 
     const overlay = document.createElement("div");
     overlay.className = "familia-lightbox";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Captura ampliada de Buceonet Familia");
+    overlay.setAttribute("aria-label", "Presentación de capturas de Buceonet Familia");
 
     const enlarged = document.createElement("img");
-    enlarged.src = sourceImage.currentSrc || sourceImage.src;
-    enlarged.alt = sourceImage.alt || "Captura ampliada de Buceonet Familia";
+    enlarged.alt = "Captura de Buceonet Familia";
 
     const hint = document.createElement("span");
     hint.className = "familia-lightbox-hint";
-    hint.textContent = "Se cerrará automáticamente en 10 segundos";
 
     overlay.append(enlarged, hint);
     document.body.appendChild(overlay);
     familiaLightbox = overlay;
     document.body.classList.add("familia-lightbox-open");
 
-    requestAnimationFrame(() => overlay.classList.add("is-visible"));
+    let currentIndex = 0;
 
+    function showCapture(index) {
+      if (!familiaLightbox || familiaLightbox !== overlay) return;
+
+      const capture = captures[index];
+      enlarged.src = capture.currentSrc || capture.src;
+      enlarged.alt = capture.alt || `Captura ${index + 1} de Buceonet Familia`;
+      hint.textContent = `Captura ${index + 1} de ${captures.length} · cambia cada 5 segundos`;
+
+      if (index === captures.length - 1) {
+        familiaLightboxTimer = setTimeout(closeFamiliaLightbox, 5000);
+        return;
+      }
+
+      familiaLightboxTimer = setTimeout(() => {
+        currentIndex += 1;
+        showCapture(currentIndex);
+      }, 5000);
+    }
+
+    requestAnimationFrame(() => overlay.classList.add("is-visible"));
     overlay.addEventListener("click", closeFamiliaLightbox);
-    familiaLightboxTimer = setTimeout(closeFamiliaLightbox, 10000);
+
+    // La secuencia siempre comienza en la captura 1 y termina al finalizar la 13.
+    showCapture(currentIndex);
   }
 
   document.addEventListener("click", event => {
     const image = event.target.closest(".familia-shot img");
     if (image) {
       event.preventDefault();
-      openFamiliaLightbox(image);
+      openFamiliaLightbox();
     }
   });
 
@@ -1000,6 +1025,5 @@
       closeFamiliaLightbox();
     }
   });
-
 
 })();
