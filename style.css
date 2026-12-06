@@ -1494,3 +1494,42 @@ body.calibration-active .topbar .status-pill { display: none; }
   .familia-steps { grid-template-columns: 1fr; gap: 10px; }
   .familia-steps li { padding: 13px; }
 }
+
+
+/* Galería real y reproductor de BUCEONET FAMILIA. */
+.familia-media-grid-real { align-items: start; }
+.familia-gallery-card { grid-column: 1 / -1; }
+.familia-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.familia-shot {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #51452e;
+  border-radius: 10px;
+  background: #05080b;
+}
+.familia-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.familia-demo-card { grid-column: 1 / -1; }
+.familia-demo-video {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  margin: 16px auto;
+  border: 1px solid #51452e;
+  border-radius: 12px;
+  background: #000;
+}
+@media(max-width:650px) {
+  .familia-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .familia-demo-video { max-height: 360px; }
+}
