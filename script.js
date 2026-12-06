@@ -959,7 +959,7 @@
     document.body.classList.remove("familia-lightbox-open");
   }
 
-  function openFamiliaLightbox() {
+  function openFamiliaLightbox(startIndex = 0) {
     closeFamiliaLightbox();
 
     const captures = Array.from(
@@ -984,7 +984,7 @@
     familiaLightbox = overlay;
     document.body.classList.add("familia-lightbox-open");
 
-    let currentIndex = 0;
+    let currentIndex = Math.max(0, Math.min(startIndex, captures.length - 1));
 
     function showCapture(index) {
       if (!familiaLightbox || familiaLightbox !== overlay) return;
@@ -1008,7 +1008,7 @@
     requestAnimationFrame(() => overlay.classList.add("is-visible"));
     overlay.addEventListener("click", closeFamiliaLightbox);
 
-    // La secuencia siempre comienza en la captura 1 y termina al finalizar la 13.
+    // La secuencia comienza en la captura seleccionada y avanza hasta la última.
     showCapture(currentIndex);
   }
 
@@ -1016,7 +1016,9 @@
     const image = event.target.closest(".familia-shot img");
     if (image) {
       event.preventDefault();
-      openFamiliaLightbox();
+      const captures = Array.from(document.querySelectorAll(".familia-shot img"));
+      const selectedIndex = captures.indexOf(image);
+      openFamiliaLightbox(selectedIndex >= 0 ? selectedIndex : 0);
     }
   });
 
