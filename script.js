@@ -942,4 +942,64 @@
     });
   });
 
+  // BUCEONET FAMILIA: ampliar cada captura al tocarla durante 10 segundos.
+  let familiaLightboxTimer = null;
+  let familiaLightbox = null;
+
+  function closeFamiliaLightbox() {
+    if (familiaLightboxTimer !== null) {
+      clearTimeout(familiaLightboxTimer);
+      familiaLightboxTimer = null;
+    }
+    if (!familiaLightbox) return;
+    familiaLightbox.classList.remove("is-visible");
+    const oldLightbox = familiaLightbox;
+    familiaLightbox = null;
+    setTimeout(() => oldLightbox.remove(), 220);
+    document.body.classList.remove("familia-lightbox-open");
+  }
+
+  function openFamiliaLightbox(sourceImage) {
+    closeFamiliaLightbox();
+
+    const overlay = document.createElement("div");
+    overlay.className = "familia-lightbox";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Captura ampliada de Buceonet Familia");
+
+    const enlarged = document.createElement("img");
+    enlarged.src = sourceImage.currentSrc || sourceImage.src;
+    enlarged.alt = sourceImage.alt || "Captura ampliada de Buceonet Familia";
+
+    const hint = document.createElement("span");
+    hint.className = "familia-lightbox-hint";
+    hint.textContent = "Se cerrará automáticamente en 10 segundos";
+
+    overlay.append(enlarged, hint);
+    document.body.appendChild(overlay);
+    familiaLightbox = overlay;
+    document.body.classList.add("familia-lightbox-open");
+
+    requestAnimationFrame(() => overlay.classList.add("is-visible"));
+
+    overlay.addEventListener("click", closeFamiliaLightbox);
+    familiaLightboxTimer = setTimeout(closeFamiliaLightbox, 10000);
+  }
+
+  document.addEventListener("click", event => {
+    const image = event.target.closest(".familia-shot img");
+    if (image) {
+      event.preventDefault();
+      openFamiliaLightbox(image);
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && familiaLightbox) {
+      closeFamiliaLightbox();
+    }
+  });
+
+
 })();
